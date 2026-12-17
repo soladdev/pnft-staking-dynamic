@@ -11,16 +11,16 @@ fastapi==0.165.0
 feedparser==6.0.14
 httpx==0.29.0
 metatrader5==5.0.6231 ; sys_platform == 'win32'
-mypy==2.4.1
+mypy==2.5.0
 networkx==3.6.1 ; python_full_version < '3.12'
 networkx==3.7 ; python_full_version >= '3.12'
 numpy==2.4.6 ; python_full_version < '3.12'
 numpy==2.5.5 ; python_full_version >= '3.12'
 pillow==13.0.0
-playwright==1.65.3
+playwright==1.66.0
 polars==2.2.0
-psycopg-pool==3.3.3
-psycopg==3.3.9
+psycopg-pool==3.3.4
+psycopg==3.3.10
 pyarrow==26.0.1
 pydantic-settings==2.16.4
 pydantic==2.14.4
@@ -29,16 +29,16 @@ pyinstaller==6.22.3
 pynacl==1.6.2
 pytest-asyncio==1.5.0
 pytest-cov==7.1.0
-pytest-xdist==3.8.0
+pytest-xdist==3.9.0
 pytest==9.2.0
-pyyaml==6.0.4
+pyyaml==6.0.5
 rich==15.0.0
 ruff==0.17.6
 structlog==26.1.0
-torch==2.15.0
-typer==0.29.3
-types-pyyaml==6.0.12.20261206
+torch==2.16.0
+typer==0.29.4
+types-pyyaml==6.0.12.20261217
 types-requests==2.33.0.20261030
 types-setuptools==84.2.0.20261204
 tzdata==2026.6
-uvicorn==0.56.0
+uvicorn==0.58.0
