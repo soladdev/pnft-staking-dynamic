@@ -1,0 +1,302 @@
+name: Go API
+
+# GO-API-GATE — the Go API server (go-api/) is the product's API entrypoint:
+# every HTTP request reaches Go, which proxies the Python runtime for the
+# facts it does not own. This workflow is the merge gate for that plane.
+#
+# Both OS legs are REQUIRED: the product ships on Windows and the router has
+# Windows-specific behaviour (path separators in the generated route table,
+# creationflags on the supervised child), so a Linux-only green run is not
+# evidence the shipped binary builds or passes on the target OS.
+#
+# Scope: this gate fires for Go API, React API-client, Python web/API route,
+# migration-contract, or gate-script changes. This keeps the Go plane and its
+# frontend/API contract coupled: a Python route change cannot land without
+# exercising the generated Go surface and React compatibility checks.
+#
+# Route parity with Python is NOT this gate. Full route-for-route parity
+# against the live FastAPI dump is the harness in api/migration/, regenerated
+# by scripts/go_api/dump_routes.py. CI
+# deliberately does not depend on that script; the route-drift step
+# below runs a cheap structural invariant test instead.
+
+on:
+  push:
+    branches: [main, develop, ci-tests]
+    tags-ignore: ["v*"]
+    paths:
+      - "go-api/**"
+      - "frontend/**"
+      - "src/nexus_scalp/web/**"
+      - "api/migration/**"
+      - "scripts/ci/go_api_runtime_probe.py"
+      - "scripts/ci/check_go_react_api_contract.py"
+      - ".github/workflows/go-api.yml"
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - "go-api/**"
+      - "frontend/**"
+      - "src/nexus_scalp/web/**"
+      - "api/migration/**"
+      - "scripts/ci/go_api_runtime_probe.py"
+      - "scripts/ci/check_go_react_api_contract.py"
+      - ".github/workflows/go-api.yml"
+  workflow_dispatch:
+
+# One Go run per ref; a new push supersedes the stale one.
+concurrency:
+  group: go-api-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Diff/poll pattern from the requested set uses read-only contents.
+permissions:
+  contents: read
+
+jobs:
+  react-go-api-contract:
+    name: React ↔ Go API Contract (Ubuntu)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ">=1.27"
+          cache: true
+          cache-dependency-path: |
+            go-api/go.sum
+            go-api/go.mod
+
+      - name: Install React dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: React typecheck
+        working-directory: frontend
+        run: npm run typecheck
+
+      - name: React production build
+        working-directory: frontend
+        run: npm run build
+
+      - name: React JavaScript tests
+        working-directory: frontend
+        run: npm test
+
+      - name: Build Go API for React runtime integration
+        working-directory: go-api
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/nse-go-react"
+          go build -o "$RUNNER_TEMP/nse-go-react/nexus-api" ./cmd/nexus-api
+
+      - name: Static React ↔ Go API contract check
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/nse-go-react/evidence"
+          python scripts/ci/check_go_react_api_contract.py \
+            --output "$RUNNER_TEMP/nse-go-react/evidence/react-go-contract.json"
+
+      - name: Go runtime serving React + all APIs
+        shell: bash
+        run: |
+          set -uo pipefail
+          python scripts/ci/go_api_runtime_probe.py \
+            --binary "$RUNNER_TEMP/nse-go-react/nexus-api" \
+            --frontend-dist "$PWD/frontend/dist" \
+            --port 18788 \
+            --output "$RUNNER_TEMP/nse-go-react/evidence/runtime.json"
+          rc=$?
+          if [ "$rc" -ne 0 ]; then
+            echo "=== Go/React runtime log tail ==="
+            tail -n 400 "$RUNNER_TEMP/nse-go-react/evidence/go-api-runtime.log" 2>/dev/null || true
+            echo "=== Go/React runtime evidence ==="
+            cat "$RUNNER_TEMP/nse-go-react/evidence/runtime.json" 2>/dev/null || true
+          fi
+          exit "$rc"
+
+      - name: Upload React ↔ Go evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: react-go-api-contract-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/nse-go-react/evidence/
+          if-no-files-found: error
+          retention-days: 14
+
+  # CI runner-routing architecture (2026-11): the Go gate is part of
+  # normal automated CI, but its WINDOWS leg must not be scheduled on
+  # ordinary PR/push events. The Windows leg is therefore a MANUAL job
+  # (workflow_dispatch / schedule only) that reuses the same steps; on
+  # PR/push only the Ubuntu leg runs. Self-hosted Windows integration is
+  # implemented and gated behind ENABLE_WINDOWS_SELF_HOSTED (default
+  # false) — see the resolve-class job below.
+  resolve-windows-class:
+    name: Resolve runner class (go-api windows)
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      runner_class: ${{ steps.resolve.outputs.runner_class }}
+      reason: ${{ steps.resolve.outputs.reason }}
+    steps:
+      - name: Decide Windows runner class without credential access
+        id: resolve
+        shell: bash
+        run: |
+          set -euo pipefail
+          # No runner-status credential is consulted here: the Go Windows
+          # leg is manual-only, so its self-hosted adoption is decided by
+          # the flag alone (absent => disabled => github-hosted fallback).
+          FLAG="${ENABLE_WINDOWS_SELF_HOSTED:-}"
+          if [ "$FLAG" = "true" ]; then
+            echo "runner_class=self-hosted-pending" >> "$GITHUB_OUTPUT"
+            echo "reason=ENABLE_WINDOWS_SELF_HOSTED=true; the dispatch lanes route via .github/actions/runner-select" >> "$GITHUB_OUTPUT"
+          else
+            echo "runner_class=github-hosted" >> "$GITHUB_OUTPUT"
+            echo "reason=ENABLE_WINDOWS_SELF_HOSTED not set (default disabled) -> github-hosted windows-latest" >> "$GITHUB_OUTPUT"
+          fi
+          echo "::notice::go-api windows runner class: $(cat $GITHUB_OUTPUT | tail -2 | head -1 | cut -d= -f2-)"
+        env:
+          ENABLE_WINDOWS_SELF_HOSTED: ${{ vars.ENABLE_WINDOWS_SELF_HOSTED }}
+
+  # GO-API, WINDOWS leg — manual execution only. Preserved in full: the
+  # same build, runtime probe, vet, gofmt and test steps as the Ubuntu
+  # leg. Never scheduled by PR/push; see the resolve-windows-class job
+  # above for the self-hosted adoption path.
+  go-api-windows:
+    name: Go API (windows-latest, manual)
+    needs: resolve-windows-class
+    if: ${{ always() && github.event_name != 'pull_request' && github.event_name != 'push' }}
+    # runs-on may not use the `env` context; value centralized in
+    # scripts/ci/runner_config.py (NSE_RUNNER_WINDOWS_HOSTED).
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      NSE_RUNNER_CLASS: "github-hosted"
+      NSE_RUNNER_WINDOWS_HOSTED: "windows-latest"
+      NSE_SELECTION_REASON: ${{ needs.resolve-windows-class.outputs.reason }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          # go.mod declares `go 1.27`; the setup-go directive lets the
+          # toolchain resolve a matching release on both runners.
+          go-version: ">=1.27"
+          # go-api has no go.sum (no external module deps yet), so the
+          # cache key falls back to go.mod. Cache is inert without it.
+          cache: true
+          cache-dependency-path: |
+            go-api/go.sum
+            go-api/go.mod
+
+      # The module lives at go-api/, not the repo root: every Go command
+      # below runs from there.
+      - name: Build
+        working-directory: go-api
+        run: go build ./...
+
+      - name: Build runnable nexus-api binary
+        working-directory: go-api
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/nse-go-api"
+          exe_suffix="$(go env GOEXE)"
+          binary="$RUNNER_TEMP/nse-go-api/nexus-api$exe_suffix"
+          go build -o "$binary" ./cmd/nexus-api
+          test -f "$binary"
+          if [ "${RUNNER_OS:-}" = "Windows" ] && command -v cygpath >/dev/null 2>&1; then
+            binary="$(cygpath -w "$binary")"
+          fi
+          echo "NSE_GO_BINARY=$binary" >> "$GITHUB_ENV"
+          echo "Built: $binary"
+
+      - name: Go API runtime + full API surface probe
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p "$RUNNER_TEMP/nse-go-api/evidence"
+          set +e
+          python scripts/ci/go_api_runtime_probe.py \
+            --binary "$NSE_GO_BINARY" \
+            --output "$RUNNER_TEMP/nse-go-api/evidence/runtime.json"
+          rc=$?
+          echo "GO_API_RUNTIME_RC=$rc"
+          if [ "$rc" -ne 0 ]; then
+            echo "=== Go API runtime log tail ==="
+            tail -n 400 "$RUNNER_TEMP/nse-go-api/evidence/go-api-runtime.log" 2>/dev/null || true
+            echo "=== Go API runtime evidence ==="
+            cat "$RUNNER_TEMP/nse-go-api/evidence/runtime.json" 2>/dev/null || true
+          fi
+          exit "$rc"
+
+      - name: Upload Go API runtime evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: go-api-runtime-windows-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/nse-go-api/evidence/
+            ${{ runner.temp }}/nse-go-api/nexus-api*
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Vet
+        working-directory: go-api
+        run: go vet ./...
+
+      # gofmt -l prints the names of files whose formatting differs from
+      # gofmt's; silence is the pass condition. The guard prints a real diff
+      # on failure instead of a bare nonzero exit, so the fix is visible.
+      - name: Format check
+        working-directory: go-api
+        shell: bash
+        run: |
+          set -e
+          out="$(gofmt -l .)"
+          if [ -n "$out" ]; then
+            echo "::error::gofmt would reformat:"
+            echo "$out"
+            echo
+            gofmt -d .
+            exit 1
+          fi
+          echo "gofmt: clean"
+
+      - name: Tests
+        working-directory: go-api
+        run: go test ./...
+
+      # Route-drift guard — CHEAP STRUCTURAL INVARIANT ONLY. Asserts the
+      # generated route table has no zero-entry domains and that every entry
+      # has a non-empty method and a path under /api or /health. Full Python
+      # parity is the harness in api/migration/, not this gate.
+      - name: Route table drift guard
+        working-directory: go-api
+        run: go test ./internal/api/routes/ -run "TestRouteTable" -v
+
+      - name: Report status
+        if: always()
+        shell: bash
+        run: |
+          echo "go-api gate finished on windows-latest (runner_class=${NSE_RUNNER_CLASS:-github-hosted}): \
+            conclusion=${{ job.status }}"
+          exit 0

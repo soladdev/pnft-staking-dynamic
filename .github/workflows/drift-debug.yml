@@ -1,0 +1,47 @@
+name: Drift Debug (temporary)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install uv 0.12.10
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+          version: "0.12.10"
+
+      - name: Resolver environment
+        run: |
+          uv --version
+          uv python list --only-installed || true
+          python3 --version
+
+      - name: Fresh universal resolve (CI-identical)
+        run: |
+          set -e
+          uv pip compile pyproject.toml --all-extras --universal --generate-hashes \
+            --no-header --output-file /tmp/fresh.lock
+          echo "=== numpy arms in CI fresh lock ==="
+          grep -n "^numpy==" /tmp/fresh.lock || true
+          echo "=== polars arms in CI fresh lock ==="
+          grep -n "^polars==" /tmp/fresh.lock || true
+          echo "=== diff vs committed lock (first 80 lines) ==="
+          diff <(grep -v "^#" requirements.lock) <(grep -v "^#" /tmp/fresh.lock) | head -80 || true
+          echo "=== uv-resolved python notes ==="
+          grep -m 5 -i "resolved\|python" /tmp/fresh.lock || true
+
+      - name: Upload fresh lock
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ci-fresh-lock
+          path: /tmp/fresh.lock

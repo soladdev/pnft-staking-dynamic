@@ -1,0 +1,187 @@
+/* ConfidenceGauge + ConfidenceMeter — the scaling fix lives here.
+   .cg-svg has a fixed viewBox coordinate space; CSS controls the rendered
+   box (inline-size 100% + aspect-ratio 1). The gauge can NEVER exceed its
+   parent card, whatever the container width.
+   OWNER: uiux-modern-20260926 lane 2 (components/viz) — future edits go here.
+   INVARIANTS: colour from theme tokens only (ramps via color-mix over
+   --green/--red/--amber/--accent); `.unknown` is the indeterminate treatment
+   for a ratio the backend never sent (dashed, no fill, never a fake 0);
+   motion only inside prefers-reduced-motion: no-preference. */
+
+.cg-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-inline-size: 0;
+}
+
+/* THE SCALING FIX: render box is 100% of the card width and exactly square.
+   The old Gauge emitted no intrinsic height, so width:100% + height:auto on
+   an SVG without a ratio collapsed/blew out depending on the parent. */
+.cg-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1 / 1;
+  overflow: visible;
+}
+
+
+/* Track = recessed groove; the unknown variant is a dashed rail the value arc
+   deliberately does not fill (backend sent no ratio). */
+.cg-track {
+  stroke: color-mix(in srgb, var(--border) 62%, var(--bg-inset));
+  stroke-width: 10;
+}
+.cg-track.unknown { stroke-dasharray: 5 7; }
+.cg-value { stroke-width: 10; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.cg-value.pos { stroke: var(--green); }
+.cg-value.warn { stroke: var(--amber); }
+.cg-value.bad  { stroke: var(--red); }
+.cg-value.neu  { stroke: var(--accent); }
+
+.cg-hub { fill: var(--text-faint); }
+.cg-hub.pos { fill: var(--green); }
+.cg-hub.warn { fill: var(--amber); }
+.cg-hub.bad  { fill: var(--red); }
+.cg-hub.neu  { fill: var(--accent); }
+
+/* Ems scale with the viewBox coordinate space, so text stays proportional
+   at any rendered size instead of clipping. */
+.cg-value-text {
+  font-family: var(--mono);
+  font-weight: 700;
+  fill: var(--text);
+  font-size: 0.19em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.cg-compact-text { font-size: 0.16em; }
+.cg-tier-text {
+  font-family: var(--mono);
+  fill: var(--text-faint);
+  font-size: 0.085em;
+  letter-spacing: 0.14em;
+}
+
+.cg-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 0.06em;
+  text-align: center;
+  overflow-wrap: anywhere;
+  max-inline-size: 100%;
+}
+
+/* ---- horizontal meter (list view) ------------------------------------- */
+.cm-row {
+  display: grid;
+  grid-template-columns: minmax(0, 118px) minmax(60px, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding-block: 4px;
+  padding-inline: 6px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+}
+/* min-inline-size:0 lets the grid item shrink below its content width, so the
+   ellipsis — not layout overflow — handles an over-long localized alias */
+.cm-name {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--text-dim);
+  letter-spacing: 0.04em;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cm-track-wrap { min-inline-size: 0; }
+.cm-track {
+  position: relative;
+  block-size: 8px;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg) 55%, transparent), transparent 65%),
+    var(--bg-inset);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+/* UNKNOWN track: dashed rail + hatched inset, no fill — a missing ratio must
+   never read as a healthy 0 %. (Explicit class from the component; the old
+   :has() probe matched a filled track too, i.e. every real value.) */
+.cm-track.unknown {
+  border: 1px dashed var(--border-strong);
+  background:
+    repeating-linear-gradient(
+      45deg,
+      color-mix(in srgb, var(--border) 55%, transparent) 0 4px,
+      transparent 4px 8px
+    ),
+    var(--bg-inset);
+}
+.cm-fill {
+  block-size: 100%;
+  border-radius: 999px;
+}
+.cm-fill.pos { background: var(--green); }
+.cm-fill.warn { background: var(--amber); }
+.cm-fill.bad  { background: var(--red); }
+.cm-fill.neu  { background: var(--accent); }
+.cm-read { display: flex; align-items: baseline; gap: 6px; }
+.cm-score {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.cm-score.pos { color: var(--green); }
+.cm-score.warn { color: var(--amber); }
+.cm-score.bad  { color: var(--red); }
+.cm-score.neu  { color: var(--text-faint); }
+.cm-tier {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  color: var(--text-faint);
+  white-space: nowrap; /* short localized tier word — keep the row one line */
+}
+
+/* ---- multi-strategy card grid ---------------------------------------- */
+.cg-grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+}
+.cg-grid .cg-wrap {
+  padding-block: 10px;
+  padding-inline: 6px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, var(--elevate-hi), transparent 60%),
+    var(--bg-inset);
+  box-shadow: var(--elev-1);
+}
+.cg-grid .cg-wrap:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-panel-2);
+  box-shadow: var(--elev-2);
+}
+.cg-grid .cg-svg { max-inline-size: 116px; margin-inline: auto; }
+
+/* Hover/focus feedback is not motion — it survives motion-off. */
+.cm-row:hover {
+  background: var(--bg-panel-2);
+  border-color: var(--border);
+}
+
+/* ---- motion (decoration only; meters read with motion off) ------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .cm-fill { transition: inline-size 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  .cm-row { transition: background-color 0.12s ease, border-color 0.12s ease; }
+  .cg-grid .cg-wrap { transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+}

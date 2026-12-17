@@ -1,0 +1,81 @@
+.cx-menu {
+  position: fixed;
+  z-index: 20;
+  min-width: 180px;
+  padding: 4px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  font: 10px/1.6 var(--mono, monospace);
+  color: var(--text);
+}
+
+.cx-menu__item {
+  display: block;
+  width: 100%;
+  padding: 4px 8px;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.cx-menu__item:hover {
+  background: var(--bg-inset);
+  color: var(--accent);
+}
+
+.cx-menu__sep {
+  height: 1px;
+  margin: 4px 2px;
+  background: var(--border);
+}
+
+/* ---- Wave-3 Lane D additions (chart context menu) ---- */
+/* .cx-menu stays fixed-position: the .l4-chart ancestor guard clips absolute
+   popovers, and no ancestor establishes a containing block, so fixed places the
+   menu from the viewport edge at the cursor — exactly what clientX/Y gives. */
+.cx-menu__group { /* presentational grouping for chart-type / overlay lists */
+  display: block;
+}
+
+.cx-menu__label {
+  padding: 3px 8px 1px;
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  user-select: none;
+}
+
+.cx-menu__item[aria-checked="true"] {
+  color: var(--accent);
+}
+
+.cx-menu__item[aria-checked="true"]::before {
+  content: "✓ ";
+}
+
+.cx-menu__item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.cx-menu {
+  outline: none;
+}
+
+.cx-perf {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: 70px;
+  z-index: 3;
+  font: 9px/1.4 var(--mono, monospace);
+  color: var(--text-faint);
+  pointer-events: none;
+}

@@ -1,0 +1,404 @@
+/*
+ * Research page — animation layer (.rs-* namespace, no global pollution).
+ *
+ * Design notes:
+ *  - every animation degrades under prefers-reduced-motion (local guard;
+ *    the theme's global guard also applies).
+ *  - motion is used as signal, not decoration: entrances establish order,
+ *    the pipeline flow shows gate direction, rail fills show share, and
+ *    the count-up marks a number as freshly fetched.
+ *  - tokens come from theme.css (--bg-panel/--bg-panel-2, --border, --text,
+ *    --text-dim, --text-faint, --accent, --green, --amber, --red, radii,
+ *    fonts) — no new palette, no bare hex;
+ *  - the handbook/playbook rules live in ./research-playbook.css (imported
+ *    by StrategyPlaybook.tsx so they ride the lazy handbook chunk) and the
+ *    page frame + hero live in ./research-hero.css (imported by
+ *    ResearchPage.tsx); this file carries the shared keyframes both use.
+ */
+
+/* ------------------------------------------------------------------ *
+ * entrance + pane motion
+ * ------------------------------------------------------------------ */
+
+@keyframes rsFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rsFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rsGrowX {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes rsPulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  50% {
+    opacity: 0.85;
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 0%, transparent);
+  }
+}
+
+@keyframes rsFlow {
+  0% {
+    transform: translateX(-6px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(calc(100% + 6px));
+    opacity: 0;
+  }
+}
+
+@keyframes rsSweep {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -20% 0;
+  }
+}
+
+/* Pipeline viz (hero) ------------------------------------------------- */
+
+.rs-pipe {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin-top: 14px;
+  position: relative;
+  z-index: 1;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.rs-pipe-node {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 118px;
+  padding: 9px 10px 8px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  animation: rsFadeUp 0.5s ease both;
+}
+
+.rs-pipe-node + .rs-pipe-node {
+  margin-inline-start: 26px;
+}
+
+/* directed connector with a travelling pulse */
+.rs-pipe-node + .rs-pipe-node::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -26px;
+  top: 50%;
+  width: 26px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border), color-mix(in srgb, var(--accent) 60%, var(--border)));
+}
+
+.rs-pipe-node + .rs-pipe-node::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: -24px;
+  top: calc(50% - 2px);
+  width: 7px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--accent);
+  opacity: 0;
+  animation: rsFlow 2.6s linear infinite;
+  animation-delay: var(--rs-delay, 0s);
+}
+
+.rs-pipe-name {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.4px;
+  color: var(--text);
+}
+
+.rs-pipe-meta {
+  margin-top: 3px;
+  font-size: 10.5px;
+  color: var(--text-dim);
+}
+
+.rs-pipe-idx {
+  position: absolute;
+  top: 7px;
+  inset-inline-end: 8px;
+  font-size: 9.5px;
+  color: var(--text-dim);
+  opacity: 0.8;
+  font-family: var(--mono, monospace);
+}
+
+/* KPI row ------------------------------------------------------------- */
+
+.rs-kpi {
+  animation: rsFadeUp 0.5s ease both;
+}
+
+.rs-kpi .rs-kpi-val {
+  font-variant-numeric: tabular-nums;
+}
+
+/* staggered children (tables, chip clouds, panels) */
+.rs-stagger > * {
+  animation: rsFadeUp 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.rs-stagger > *:nth-child(1) { animation-delay: 0.02s; }
+.rs-stagger > *:nth-child(2) { animation-delay: 0.06s; }
+.rs-stagger > *:nth-child(3) { animation-delay: 0.1s; }
+.rs-stagger > *:nth-child(4) { animation-delay: 0.14s; }
+.rs-stagger > *:nth-child(5) { animation-delay: 0.18s; }
+.rs-stagger > *:nth-child(6) { animation-delay: 0.22s; }
+.rs-stagger > *:nth-child(7) { animation-delay: 0.26s; }
+.rs-stagger > *:nth-child(8) { animation-delay: 0.3s; }
+
+/* Lifecycle rail ------------------------------------------------------- */
+
+.rs-rail {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.rs-rail-chip {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  color: var(--text-dim);
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.rs-rail-chip:hover {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.rs-rail-chip.active {
+  border-color: var(--accent);
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+}
+
+/* share-of-registry fill; width driven by inline --pct */
+.rs-rail-chip::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  height: 2px;
+  width: var(--pct, 0%);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 75%, transparent), var(--accent));
+  transform-origin: left center;
+  animation: rsGrowX 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.rs-rail-chip .rs-rail-count {
+  font-weight: 650;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* tab pane ------------------------------------------------------------- */
+
+.rs-pane {
+  display: grid;
+  gap: var(--panel-gap);
+  animation: rsFadeUp 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* drawer additions ----------------------------------------------------- */
+
+.rs-rail-drawer {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin: 8px 0 12px;
+  flex-wrap: wrap;
+}
+
+.rs-rail-drawer .rs-step {
+  font-size: 9.5px;
+  letter-spacing: 0.4px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+}
+
+.rs-rail-drawer .rs-step.passed {
+  border-color: color-mix(in srgb, var(--green) 55%, var(--border));
+  color: var(--text);
+}
+
+.rs-rail-drawer .rs-step.failed {
+  border-color: color-mix(in srgb, var(--red) 55%, var(--border));
+  color: var(--text);
+}
+
+.rs-rail-drawer .rs-step.running {
+  border-color: var(--accent);
+  color: var(--text);
+  animation: rsPulse 1.8s ease-in-out infinite;
+}
+
+.rs-rail-arrow {
+  color: var(--text-dim);
+  font-size: 9px;
+  opacity: 0.7;
+}
+
+/* drawer shell --------------------------------------------------------- */
+/* rhythm + tab strip for StrategyDrawer — the inline spacing styles these
+   replace are gone from the TSX, so the rules and the markup are one place. */
+
+.rs-drawer {
+  display: grid;
+  gap: 10px;
+}
+
+.rs-drawer-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.rs-drawer-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.rs-drawer-grid.tight {
+  gap: 8px;
+}
+
+.rs-drawer-details {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+.rs-drawer-foot {
+  margin-top: 6px;
+}
+
+.rs-contents {
+  display: contents;
+}
+
+.rs-cell-clip {
+  max-inline-size: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Sortable research tables (.rs-table) ---------------------------------- */
+/* Sticky headers, striping and the base hover come from the global
+   .data-table rules; this block adds only the sort affordance and the
+   research row states, so it cannot reach another feature's tables. */
+
+.rs-table th[aria-sort="ascending"],
+.rs-table th[aria-sort="descending"] {
+  color: var(--text);
+}
+
+.rs-sortbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.rs-sortbtn:hover {
+  color: var(--accent);
+}
+
+.rs-sortarrow {
+  font-size: 8px;
+  line-height: 1;
+  opacity: 0.4;
+}
+
+.rs-table th[aria-sort="ascending"] .rs-sortarrow,
+.rs-table th[aria-sort="descending"] .rs-sortarrow {
+  opacity: 1;
+  color: var(--accent);
+}
+
+/* row states: hover is a colour shift, keyboard focus is a real ring */
+.rs-pane .data-table tbody tr:focus-within,
+.rs-drawer .data-table tbody tr:focus-within,
+.rs-table tbody tr:focus-within {
+  outline: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: -1px;
+}
+
+.rs-pane .data-table tbody tr:hover td,
+.rs-drawer .data-table tbody tr:hover td,
+.rs-table tbody tr:hover td {
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg-panel-2));
+}
+
+/* reduced motion: freeze everything in its resting state */
+@media (prefers-reduced-motion: reduce) {
+  .rs-pipe-node,
+  .rs-pipe-node + .rs-pipe-node::after,
+  .rs-kpi,
+  .rs-stagger > *,
+  .rs-rail-chip::after,
+  .rs-pane,
+  .rs-rail-drawer .rs-step.running {
+    animation: none !important;
+    transition: none !important;
+  }
+}

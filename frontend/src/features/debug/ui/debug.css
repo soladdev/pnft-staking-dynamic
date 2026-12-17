@@ -1,0 +1,448 @@
+/* ==========================================================================
+   Debug hub (/alt/debug) — trading-terminal skin for the debug feature.
+
+   SHEET MAP (split so every file stays under 500 lines; imported together
+   by ui/DebugPage.tsx, cascade order = this file first):
+     ./debug.css         page frame, hero header, status rail, tab rail,
+                         focus + reduced-motion blocks
+     ./debug-panels.css  notes/chips, health tile wall, feature grid,
+                         freshness panes, ops, shared in-page refinements
+                         and the responsive frame (@media) rules
+     ./debug-detail.css  sortable tables, compare diff, model test,
+                         execution timeline, JSON viewer
+
+   Design language: a dark operator console — layered hero header with a
+   grid-plate backdrop and accent glow, gradient display title, endpoint
+   chips, a live status rail, pill tab rail with icon tiles, glass panel
+   chrome, glowing status tiles, index-badged feature cards, sortable
+   monospace tables with direction arrows, a signed key-level diff, and a
+   railed execution timeline.
+
+   Rules (same discipline as the rest of the console):
+     - colors come EXCLUSIVELY from theme.css tokens (plus rgba() /
+       color-mix() of them), so a theme swap / body.dense cascades into
+       this feature untouched;
+     - every selector is namespaced `dbg-` (or scoped under `.dbg-page`),
+       additive — no other feature's markup is affected;
+     - logical properties (margin-inline-*, inset-inline-*, border-inline-*)
+       everywhere so the RTL console (fa/ar) mirrors correctly;
+     - semantics stay backend-authoritative: a color restates a status word
+       the backend already sent, never a fabricated verdict;
+     - motion is decorative-only: neutralized here under
+       prefers-reduced-motion and globally by theme.css.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ *
+ * 1. Page frame + entrance
+ * ------------------------------------------------------------------ */
+
+.dbg-page {
+  --dbg-gap: var(--panel-gap);
+  --dbg-radius: 12px;
+  --dbg-radius-sm: 8px;
+  --dbg-pad: 16px;
+  animation: dbgPageIn 0.24s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes dbgPageIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.dbg-sec {
+  display: grid;
+  /* section rhythm rides the density token: --panel-gap (14px, 10px dense)
+     so body.dense tightens spacing the same way it tightens rows */
+  gap: var(--dbg-gap);
+  animation: dbgSecIn 0.2s ease-out both;
+}
+
+@keyframes dbgSecIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* tab body re-mounts on tab change (keyed) → gentle cross-fade */
+.dbg-tabbody {
+  animation: dbgTabIn 0.18s ease-out both;
+}
+
+@keyframes dbgTabIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.998);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * 2. Hero header — grid plate + accent bloom + gradient display title
+ * ------------------------------------------------------------------ */
+
+.dbg-hero {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--dbg-radius);
+  overflow: hidden;
+  background:
+    /* grid plate — the "terminal plot paper" texture */
+    repeating-linear-gradient(0deg, rgba(65, 166, 242, 0.05) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(90deg, rgba(65, 166, 242, 0.05) 0 1px, transparent 1px 26px),
+    /* accent bloom top-end */
+    radial-gradient(520px 200px at 88% -30%, rgba(65, 166, 242, 0.18), transparent 70%),
+    radial-gradient(360px 160px at 6% 120%, rgba(157, 123, 240, 0.10), transparent 70%),
+    linear-gradient(180deg, var(--elevate-hi), transparent 45%),
+    var(--bg-panel);
+  box-shadow: var(--elev-2);
+}
+
+/* top hairline that fades out at both ends */
+.dbg-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(108, 192, 255, 0.55), transparent);
+}
+
+.dbg-hero-main {
+  display: grid;
+  gap: 8px;
+  align-content: center;
+  min-width: 320px;
+  flex: 1 1 420px;
+}
+
+.dbg-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+.dbg-eyebrow-bar {
+  inline-size: 18px;
+  block-size: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--violet));
+  box-shadow: 0 0 8px rgba(65, 166, 242, 0.7);
+}
+
+.dbg-title {
+  margin: 0;
+  font-size: clamp(19px, 2.3vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  background: linear-gradient(92deg, var(--text) 8%, var(--accent-strong) 55%, var(--violet) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 34px rgba(65, 166, 242, 0.18);
+}
+
+.dbg-desc {
+  margin: 0;
+  max-inline-size: 76ch;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-dim);
+}
+
+/* endpoint chips — the routes this hub actually serves (static contract) */
+.dbg-endpoints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block-start: 2px;
+}
+
+.dbg-ep {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  color: var(--text-dim);
+  background: rgba(10, 15, 22, 0.75);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 9px;
+  transition: border-color 0.12s ease, color 0.12s ease, transform 0.12s ease;
+}
+
+.dbg-ep:hover {
+  border-color: rgba(65, 166, 242, 0.55);
+  color: var(--accent-strong);
+  transform: translateY(-1px);
+}
+
+.dbg-ep::before {
+  content: "›";
+  color: var(--accent);
+  margin-inline-end: 5px;
+}
+
+/* ------------------------------------------------------------------ *
+ * 3. Status rail — mirrored cache of state / health / features
+ * ------------------------------------------------------------------ */
+
+.dbg-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(96px, auto);
+  align-items: stretch;
+  border: 1px solid var(--border);
+  border-radius: var(--dbg-radius-sm);
+  background: rgba(8, 12, 18, 0.72);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  align-self: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.dbg-rail-cell {
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  padding: 10px 14px;
+  border-inline-start: 1px solid var(--border);
+}
+
+.dbg-rail-cell:first-child {
+  border-inline-start: none;
+}
+
+.dbg-rail-item {
+  display: grid;
+  gap: 3px;
+}
+
+.dbg-rail-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.dbg-rail-value {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  max-inline-size: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* rail value tones — each restates a backend word (LIVE/STALE/…) */
+.dbg-rail-value.live {
+  color: color-mix(in srgb, var(--red) 72%, white);
+  text-shadow: 0 0 14px rgba(242, 86, 77, 0.45);
+  animation: dbgLiveGlow 2.6s ease-in-out infinite;
+}
+
+.dbg-rail-value.paper {
+  color: color-mix(in srgb, var(--accent) 75%, white);
+}
+
+.dbg-rail-value.shadow {
+  color: var(--amber);
+}
+
+.dbg-rail-value.fresh {
+  color: var(--green);
+}
+
+.dbg-rail-value.stale,
+.dbg-rail-value.bad {
+  color: var(--amber);
+}
+
+.dbg-rail-value.neutral {
+  color: var(--text-dim);
+}
+
+/* error marker beside an absent rail value: the query failed, so the value
+   stays "—" and the cell carries the backend's own message (title/aria) */
+.dbg-rail-err {
+  display: inline-block;
+  margin-inline-start: 5px;
+  font-weight: 800;
+  color: var(--red);
+  text-shadow: 0 0 10px rgba(242, 86, 77, 0.65);
+  cursor: help;
+}
+
+@keyframes dbgLiveGlow {
+  0%,
+  100% {
+    text-shadow: 0 0 10px rgba(242, 86, 77, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(242, 86, 77, 0.65);
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * 4. Tab rail — icon pills with an active sweep underline
+ * ------------------------------------------------------------------ */
+
+.dbg-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--bg-inset), transparent), var(--bg-panel);
+}
+
+.dbg-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  overflow: hidden;
+  transition: color 0.12s ease, border-color 0.12s ease, background 0.12s ease, transform 0.1s ease;
+}
+
+.dbg-tab:hover {
+  color: var(--text);
+  background: var(--bg-panel-2);
+  transform: translateY(-1px);
+}
+
+.dbg-tab.active {
+  color: var(--text);
+  border-color: rgba(65, 166, 242, 0.5);
+  background: linear-gradient(180deg, rgba(65, 166, 242, 0.16), rgba(65, 166, 242, 0.05));
+  box-shadow: 0 4px 14px -8px rgba(65, 166, 242, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* animated underline sweep on the active pill */
+.dbg-tab.active::after {
+  content: "";
+  position: absolute;
+  inset-inline: 10px;
+  bottom: 2px;
+  block-size: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--violet));
+  box-shadow: 0 0 8px rgba(65, 166, 242, 0.8);
+  animation: dbgSweep 0.28s ease-out both;
+}
+
+@keyframes dbgSweep {
+  from {
+    transform: scaleX(0.2);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.dbg-tab-ico {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: 5px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-faint);
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  transition: color 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.dbg-tab.active .dbg-tab-ico {
+  color: var(--accent-strong);
+  border-color: rgba(65, 166, 242, 0.55);
+  box-shadow: 0 0 10px rgba(65, 166, 242, 0.35);
+}
+
+.dbg-tab-label {
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ *
+ * 19. Focus visibility + reduced motion (once per stylesheet)
+ * ------------------------------------------------------------------ */
+
+.dbg-tab:focus-visible,
+.dbg-chip:focus-visible,
+.dbg-sortbtn:focus-visible,
+.dbg-ep:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* every dbg animation is decorative: page/section/tab entrances, tile
+     stagger, tab sweep, live glow, feature pulse and the meter sheen all
+     resolve to their final frame with motion off. */
+  .dbg-page,
+  .dbg-sec,
+  .dbg-tabbody,
+  .dbg-tile,
+  .dbg-ep,
+  .dbg-tab,
+  .dbg-chip,
+  .dbg-feat,
+  .dbg-tab.active::after,
+  .dbg-page .probbar .track i::after {
+    animation: none;
+  }
+
+  .dbg-ep:hover,
+  .dbg-tab:hover,
+  .dbg-chip:hover,
+  .dbg-feat,
+  .dbg-tile,
+  .dbg-diff-row:hover {
+    transform: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,264 @@
+/* Shared SVG visualization kit — tokens only, RTL-safe (logical props).
+   Charts never hardcode colors; series map to semantic tokens.
+   OWNER: uiux-modern-20260926 lane 2 (components/viz) — future edits go here.
+   INVARIANTS: colour only from theme tokens (ramps are color-mix() over
+   --green/--red/--amber/--accent), a null sample is a gap or an explicit
+   UNKNOWN, motion only inside prefers-reduced-motion: no-preference. */
+
+/* ---- chart canvas -------------------------------------------------------- */
+.viz {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+  /* Axis/step captions are numbers and backend words with text-anchor
+     start/end. Without this they inherit the page direction and, in RTL,
+     `start` flips to the right edge of the box and the labels spill off the
+     chart (measured: a `10000` tick lands at x=-21). Paths never mirror —
+     direction only re-resolves text anchors, which is exactly what we want
+     pinned for charts. */
+  direction: ltr;
+}
+.viz-frame {
+  position: relative;
+  inline-size: 100%;
+}
+
+/* ---- axis captions ------------------------------------------------------- */
+/* A 2px panel-coloured halo (paint-order, not a filter) keeps a caption
+   readable where it crosses a gridline or the series itself. Tabular figures
+   come from the global rule; letter-spacing here is display-only. */
+.viz-axis {
+  font-family: var(--mono);
+  font-size: 10px;
+  fill: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  stroke: color-mix(in srgb, var(--bg-panel) 80%, transparent);
+  stroke-width: 2.4px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+}
+
+/* ---- gridlines ----------------------------------------------------------- */
+/* Hairlines sit behind the data: --border at reduced opacity + crispEdges so
+   a 1px rule never renders as a 2px blur on fractional viewBox scales. */
+.viz-grid {
+  stroke: var(--border);
+  stroke-width: 1;
+  opacity: 0.55;
+  shape-rendering: crispEdges;
+}
+.viz-zero {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+  opacity: 0.9;
+  shape-rendering: crispEdges;
+}
+
+/* ---- series -------------------------------------------------------------- */
+.viz-line {
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.viz-line.pos { stroke: var(--green); }
+.viz-line.neg { stroke: var(--red); }
+.viz-line.neu { stroke: var(--accent); }
+/* `.dim` stays solid: a caller (e.g. a dim sparkline) may want a quiet but
+   unbroken trace — the peak reference owns its own dash pattern inline. */
+.viz-line.dim { stroke: var(--text-faint); }
+
+/* Area fills: token ramps (transparent -> semantic), never a raw hex. */
+/* Only DrawdownChart fills an area today (`viz-area neg`). Add a tone here
+   only alongside the component that renders it — a selector must match a
+   real element (contract §6/STYLE-AUDIT). */
+.viz-area.neg { fill: color-mix(in srgb, var(--red) 18%, transparent); }
+
+/* Bars keep the full-strength token; the hairline edge is what separates two
+   neighbouring bars on the same panel without adding per-bar geometry. */
+.viz-bar {
+  stroke: color-mix(in srgb, var(--bg-panel) 55%, transparent);
+  stroke-width: 0.75;
+}
+.viz-bar.pos { fill: var(--green); }
+.viz-bar.neg { fill: var(--red); }
+.viz-bar.neu { fill: var(--text-faint); }
+
+/* Endpoint dot: panel-coloured halo, no filter. */
+.viz-dot {
+  stroke: var(--bg-panel);
+  stroke-width: 2;
+  paint-order: stroke;
+}
+
+/* ---- empty / loading surface -------------------------------------------- */
+/* Shared by the kit's own empty hints AND by feature panels that reuse the
+   class for their loading copy — it must read as an inset, not as a value. */
+.viz-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: 72px;
+  color: var(--text-faint);
+  font-size: 11px;
+  font-family: var(--mono);
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, var(--elevate-hi), transparent 55%),
+    var(--bg-inset);
+  box-shadow: var(--elev-1);
+  padding-inline: 12px;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+/* ---- legend -------------------------------------------------------------- */
+.viz-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-block-start: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 0.03em;
+  overflow-wrap: anywhere;
+}
+.viz-legend .sw {
+  display: inline-block;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 2px;
+  margin-inline-end: 5px;
+  vertical-align: middle;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bg) 45%, transparent);
+}
+.viz-legend .sw.pos { background: var(--green); }
+.viz-legend .sw.neg { background: var(--red); }
+/* Only pos/neg/flat are produced by the three legends that render `.sw`
+   (EquityCurve, Drawdown, SignedBucket); a new tone is added with the chart
+   that renders it — a selector must match a real element (contract §6). */
+.viz-legend .sw.flat { background: var(--text-faint); }
+
+/* ---- arc gauge ------------------------------------------------------------ */
+/* Track = recessed groove. `.unknown` is the indeterminate treatment: the
+   backend sent no value, so the ring is dashed and sweeps nothing. */
+.gauge-track { stroke: color-mix(in srgb, var(--border) 62%, var(--bg-inset)); }
+.gauge-track.unknown { stroke-dasharray: 4 6; }
+.gauge-value { stroke-width: 7; stroke-linecap: round; }
+.gauge-value.pos { stroke: var(--green); }
+.gauge-value.warn { stroke: var(--amber); }
+.gauge-value.bad { stroke: var(--red); }
+.gauge-value.neu { stroke: var(--accent); }
+.gauge-center {
+  font-family: var(--mono);
+  font-weight: 700;
+  fill: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.gauge-label {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  fill: var(--text-faint);
+  letter-spacing: 0.12em;
+}
+
+/* ---- heat bar ------------------------------------------------------------- */
+.heatbar { display: grid; gap: 3px; }
+/* minmax(0,...) lets both side columns shrink when translated labels/captions
+   are wider than the row; the label cell may then wrap instead of overflowing */
+.heatbar .row {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr) minmax(0, max-content);
+  align-items: center;
+  gap: 10px;
+  border-radius: 6px;
+}
+.heatbar .lab {
+  font-size: 10px;
+  color: var(--text-dim);
+  font-family: var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+/* The strip IS the <svg class="viz"> (there is no inner .track element —
+   the inherited `.heatbar .track` selector matched nothing). The rail is
+   painted as the SVG's own background so a known row's rects cover it while
+   an unknown row, which paints no rect, leaves the rail showing.
+   `outline` (never `border`) carries the edge: a border would shrink the
+   SVG content box and letterbox the 120-unit viewBox. */
+.heatbar .row .viz {
+  border-radius: 5px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg) 55%, transparent), transparent 60%),
+    var(--bg-inset);
+}
+.heatbar .row:hover .viz { outline: 1px solid var(--border-strong); outline-offset: -1px; }
+/* Unknown row (no backend ratio): dashed rail, never a filled zero. */
+.heatbar .row.unknown .viz {
+  outline: 1px dashed var(--border-strong);
+  outline-offset: -1px;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      color-mix(in srgb, var(--border) 55%, transparent) 0 4px,
+      transparent 4px 8px
+    ),
+    var(--bg-inset);
+}
+.heatbar .val {
+  font-size: 10px;
+  color: var(--text-dim);
+  font-family: var(--mono);
+  min-inline-size: 42px;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+.heatbar .row.unknown .val { color: var(--text-faint); }
+/* RTL: mirror the segment strip so cell 0 sits at the start edge (right),
+   matching the scale labels below, which flex-order with direction */
+:root[dir="rtl"] .heatbar .row .viz { transform: scaleX(-1); }
+.heatbar-scale {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--text-faint);
+  margin-block-start: 4px;
+}
+
+/* ---- waterfall captions --------------------------------------------------- */
+.viz-step-label {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  fill: var(--text-faint);
+  letter-spacing: 0.04em;
+}
+.viz-step-value {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-variant-numeric: tabular-nums;
+  stroke: color-mix(in srgb, var(--bg-panel) 80%, transparent);
+  stroke-width: 2.4px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+}
+.viz-step-value.pos { fill: var(--green); }
+.viz-step-value.neg { fill: var(--red); }
+.viz-step-value.neu { fill: var(--text-dim); }
+
+/* ---- sparkline inline cell ------------------------------------------------ */
+.spark-cell { display: flex; align-items: center; gap: 8px; }
+.spark-cell .viz { inline-size: 96px; block-size: 22px; flex: 0 0 auto; }
+
+/* ---- motion (decoration only; everything reads with motion off) ----------- */
+@media (prefers-reduced-motion: no-preference) {
+  .heatbar .row .viz { transition: outline-color 0.15s ease; }
+  .viz-empty { transition: border-color 0.15s ease; }
+}

@@ -1,0 +1,224 @@
+/* Pro risk/guardian visuals (components/pro/RiskViz.tsx).
+   Additive namespace: every selector is prefixed `rv-`, so nothing here can
+   restyle an existing console surface. Colours encode state only — the state
+   itself always arrives from the backend payload. Reuses theme.css custom
+   properties (surfaces, --green/--amber/--red, --mono, tabular numerals).
+   OWNER: uiux-modern-20260926 lane 2 (components/pro) — future edits go here.
+   INVARIANTS: no bare hex (ramps are color-mix() over the state tokens), a
+   missing backend limit is an indeterminate hatch and never a satisfied
+   bar, logical properties only, motion only under prefers-reduced-motion:
+   no-preference. */
+
+.rv-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--panel-gap);
+  align-items: stretch;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, var(--elevate-hi), transparent 45%),
+    linear-gradient(180deg, var(--bg-panel-2), var(--bg-panel));
+  box-shadow: 0 1px 0 var(--elevate-hi) inset, var(--elev-2);
+  padding: 14px;
+}
+.rv-hero__state {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-inset);
+  padding-block: 12px;
+  padding-inline: 14px;
+  min-block-size: 108px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+.rv-hero__k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-faint); }
+.rv-hero__word {
+  font-family: var(--mono);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  word-break: break-word;
+}
+.rv-hero__state.tone-ok .rv-hero__word { color: var(--green); }
+.rv-hero__state.tone-bad .rv-hero__word { color: color-mix(in srgb, var(--red) 70%, var(--text)); }
+.rv-hero__state.tone-warn .rv-hero__word { color: var(--amber); }
+/* payload absent -> dashed frame: the console claims nothing. */
+.rv-hero__state.tone-unknown { border-style: dashed; }
+.rv-hero__state.tone-unknown .rv-hero__word { color: var(--text-faint); }
+.rv-hero__state.tone-bad {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--red) 35%, transparent), var(--glow-red);
+}
+.rv-hero__src { font-size: 11px; color: var(--text-faint); font-family: var(--mono); }
+.rv-hero__reason { font-size: 12px; color: var(--text-dim); }
+.rv-hero__side { display: flex; flex-direction: column; gap: 8px; }
+
+/* generic tile frame shared by hero sub-tiles / breaker tiles */
+.rv-tile {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-inset);
+  box-shadow: var(--elev-1);
+  padding-block: 9px;
+  padding-inline: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-inline-size: 0; /* logical, lets long de/es labels wrap inside grid tracks */
+}
+.rv-tile__k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-faint); }
+.rv-tile__v {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.rv-tile__s { font-size: 11px; color: var(--text-dim); overflow-wrap: anywhere; }
+.rv-tile.tone-ok .rv-tile__v { color: var(--green); }
+.rv-tile.tone-bad .rv-tile__v { color: color-mix(in srgb, var(--red) 70%, var(--text)); }
+.rv-tile.tone-warn .rv-tile__v { color: var(--amber); }
+.rv-tile.tone-unknown { border-style: dashed; }
+.rv-tile.tone-unknown .rv-tile__v { color: var(--text-faint); }
+
+/* ------------------------------- drawdown bar ------------------------------- */
+.rv-limit { display: flex; flex-direction: column; gap: 8px; }
+.rv-limit__row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.rv-limit__actual {
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.rv-limit__actual.tone-ok { color: var(--green); }
+.rv-limit__actual.tone-warn { color: var(--amber); }
+.rv-limit__actual.tone-bad { color: color-mix(in srgb, var(--red) 70%, var(--text)); }
+.rv-limit__actual.tone-unknown { color: var(--text-faint); }
+.rv-limit__limit { font-size: 11px; color: var(--text-dim); font-family: var(--mono); }
+.rv-limit__track {
+  position: relative;
+  block-size: 12px;
+  border-radius: 7px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--elevate-lo) 70%, transparent);
+  overflow: hidden;
+}
+/* No backend budget on either side -> indeterminate rail: dashed edge, and
+   the fill below is the hatch, never a "0 % consumed" claim. */
+.rv-limit__track.tone-unknown { border: 1px dashed var(--border-strong); }
+/* logical: fill grows from the START edge (right in RTL) */
+.rv-limit__fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-radius: 6px;
+}
+.rv-limit__track.tone-ok .rv-limit__fill {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--green) 45%, transparent), var(--green));
+}
+/* No `tone-warn` fill: RiskViz renders the track as `tone-unknown` whenever
+   utilization is unknown, because a missing limit must never paint as an
+   amber "this much of the budget is gone" bar (honest-state law). */
+.rv-limit__track.tone-bad .rv-limit__fill {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--red) 45%, transparent), var(--red));
+}
+.rv-limit__track.tone-unknown .rv-limit__fill {
+  background: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--border) 78%, var(--bg-inset)) 0 6px,
+    var(--bg-inset) 6px 12px
+  );
+}
+/* RTL: the vivid end of each gradient belongs at the fill's START edge */
+:root[dir="rtl"] .rv-limit__track.tone-ok .rv-limit__fill {
+  background: linear-gradient(270deg, color-mix(in srgb, var(--green) 45%, transparent), var(--green));
+}
+:root[dir="rtl"] .rv-limit__track.tone-bad .rv-limit__fill {
+  background: linear-gradient(270deg, color-mix(in srgb, var(--red) 45%, transparent), var(--red));
+}
+/* backend limit marker at the 100 % point of the track (track END in both dirs) */
+.rv-limit__mark {
+  position: absolute;
+  inset-block: -3px;
+  inset-inline-end: 0;
+  inline-size: 2px;
+  background: var(--border-strong);
+}
+.rv-limit__note { font-size: 11px; color: var(--text-faint); }
+.rv-limit__note.no-budget { color: var(--amber); }
+
+/* -------------------------------- margin arc -------------------------------- */
+.rv-arc { display: flex; align-items: center; gap: 14px; }
+.rv-arc svg { display: block; overflow: visible; }
+.rv-arc__track { stroke: color-mix(in srgb, var(--border) 62%, var(--bg-inset)); }
+.rv-arc.tone-ok .rv-arc__value { stroke: var(--green); }
+.rv-arc.tone-warn .rv-arc__value { stroke: var(--amber); }
+.rv-arc.tone-bad .rv-arc__value { stroke: var(--red); }
+/* indeterminate: dashed ring over the groove (CSS wins over the inline
+   dasharray attribute), i.e. no threshold in the payload, no sweep claimed. */
+.rv-arc.tone-unknown .rv-arc__value { stroke: var(--text-faint); stroke-dasharray: 3 5; }
+/* No threshold in the payload (whatever the value's own tone): the ring is
+   indeterminate — faint dashed, no sweep implied. Declared after the tone
+   rules so it wins on equal specificity. */
+.rv-arc.is-indeterminate .rv-arc__value {
+  stroke: var(--text-faint);
+  stroke-dasharray: 3 5;
+  opacity: 0.55;
+}
+.rv-arc__num {
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  fill: currentColor;
+}
+.rv-arc__legend { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: var(--text-dim); min-inline-size: 0; }
+.rv-arc__legend b { font-family: var(--mono); color: var(--text); font-weight: 650; font-variant-numeric: tabular-nums; }
+
+/* ------------------------------- gate funnel -------------------------------- */
+.rv-funnel { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.rv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-inset);
+  box-shadow: var(--elev-1);
+  padding-block: 3px;
+  padding-inline: 9px;
+  font-size: 11.5px;
+  font-family: var(--mono);
+  max-inline-size: 100%;
+}
+/* min-inline-size:0 lets the name cell shrink so the ellipsis applies once the
+   longer translated verdict (de "NICHT BESTANDEN") would overflow the chip */
+.rv-chip__n { color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-inline-size: 0; }
+.rv-chip__v { font-weight: 700; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+.rv-chip.tone-pass { border-color: color-mix(in srgb, var(--green) 40%, transparent); }
+.rv-chip.tone-pass .rv-chip__v { color: var(--green); }
+.rv-chip.tone-fail { border-color: color-mix(in srgb, var(--red) 45%, transparent); }
+.rv-chip.tone-fail .rv-chip__v { color: color-mix(in srgb, var(--red) 70%, var(--text)); }
+.rv-chip.tone-unknown { border-style: dashed; }
+.rv-chip.tone-unknown .rv-chip__v { color: var(--text-faint); }
+.rv-funnel__count { font-size: 11px; color: var(--text-faint); font-family: var(--mono); }
+.rv-funnel__empty { font-size: 12px; color: var(--text-dim); font-style: italic; }
+
+/* ------------------------------ breaker tiles ------------------------------ */
+.rv-breakers { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.rv-breakers .rv-tile__v { font-size: 17px; }
+.rv-funnel__count, .rv-limit__note, .rv-hero__src, .rv-hero__reason { overflow-wrap: break-word; }
+
+/* ---- motion (decoration only; every number stays readable with it off) --- */
+@media (prefers-reduced-motion: no-preference) {
+  .rv-limit__fill { transition: width 0.18s ease; }
+  .rv-arc__value { transition: stroke-dashoffset 0.2s ease, stroke 0.2s ease; }
+}
+
+@media (max-width: 860px) {
+  .rv-hero { grid-template-columns: 1fr; }
+}

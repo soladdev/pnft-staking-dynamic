@@ -1,0 +1,340 @@
+# AGENT LOCKS - Nexus Scalp Engine (NSE)
+# Maintained per the MASTER MULTI-AGENT CONTRACT s17 (see agents/multi-agent-git-contract.md).
+# If a path is locked exclusive: true, another agent is actively working it:
+# inspect scope, coordinate semantically, do NOT blindly modify the same path.
+# Release locks when done (remove entry or mark released).
+
+exclusive_locks:
+  # 2026-09-25 — REVIEW LOCK: the review worktree is a READ-ONLY plane.
+  # An agent that wants to change anything in it MUST first open a PR against
+  # agents/REVIEW_LOCK.md and get owner approval. Violating this is a defect.
+  - path: C:/Users/Capsizer/source/repos/nse-review-main
+    owner: USER (human review console — not any agent)
+    exclusive: true
+    scope: review-main-read-only-plane
+    since: 2026-09-25
+    task: REVIEW-LOCK
+    expiry: never
+    note: >
+      Read-only review console. NO agent may commit/push/rebase/clean here.
+      The tree is refreshed ONLY by the owner's /c/tmp/update_review.sh.
+      Enforcement: L1 preflight WORKTREE (§8), L2 this file, L3 engine
+      NSE_REVIEW_MODE env, L4 documented in agents/REVIEW_LOCK.md.
+  - path: review/main
+    owner: USER (human review console — not any agent)
+    exclusive: true
+    scope: review-main-branch-tracking-ref
+    since: 2026-09-25
+    task: REVIEW-LOCK
+    expiry: never
+    note: >
+      The tracking ref checked out in the review worktree. Held by exactly one
+      worktree so the preflight WORKTREE check blocks a second checkout by any
+      agent (git_governance.md §8).
+  # --- END-USER-RUNTIME-UI-INTEGRATION WAVE (2026-09-24, EUR) ---------------
+  # Base a758fe46 (= origin/main tip). 4 file-disjoint implementer lanes +
+  # integrator. Wave contract lives OUTSIDE the repo at
+  # C:/Users/Capsizer/source/repos/nse-enduser-runtime/CONTRACT.md.
+  # Taskboard TASK-EUR-001. NOTE — the SEC-WAVE rows seen as dirty WIP in the
+  # shared main checkout belong to a FOREIGN branch and are intentionally not
+  # duplicated here.
+  - path: src/nexus_scalp/web/frontend_assets.py
+    owner: EUR-LANE-A
+    exclusive: true
+    scope: EUR-WAVE canonical dist resolver + status seam (other lanes import read-only)
+    since: 2026-09-24
+    task: EUR-A
+    expiry: 2026-10-01
+  - path: src/nexus_scalp/web/server.py
+    owner: EUR-LANE-A
+    exclusive: true
+    scope: EUR-WAVE root static serving + SPA fallback + /legacy relocation + /alt dual-serve
+    since: 2026-09-24
+    task: EUR-A
+    expiry: 2026-10-01
+  - path: src/nexus_scalp/web/auth.py
+    owner: EUR-LANE-A
+    exclusive: true
+    scope: EUR-WAVE public static-shell rule (GET/HEAD dotless) + /legacy bootstrap entries
+    since: 2026-09-24
+    task: EUR-A
+    expiry: 2026-10-01
+  - path: src/nexus_scalp/cli/browser_launch.py
+    owner: EUR-LANE-D
+    exclusive: true
+    scope: EUR-WAVE browser auto-launch seam (never raises, engine-independent)
+    since: 2026-09-24
+    task: EUR-D
+    expiry: 2026-10-01
+  - path: src/nexus_scalp/cli/engine_boot.py
+    owner: EUR-LANE-D
+    exclusive: true
+    scope: EUR-WAVE post-readiness browser launch + --no-browser wiring in engine start
+    since: 2026-09-24
+    task: EUR-D
+    expiry: 2026-10-01
+  - path: scripts/build/build_release.ps1
+    owner: EUR-LANE-C
+    exclusive: true
+    scope: EUR-WAVE release build — npm ci + vite build + dist validation + frontend add-data
+    since: 2026-09-24
+    task: EUR-C
+    expiry: 2026-10-01
+  - path: scripts/build/validate_frontend_dist.py
+    owner: EUR-LANE-C
+    exclusive: true
+    scope: EUR-WAVE stdlib-only frontend dist validator (release.yml + js-tests.yml consume it)
+    since: 2026-09-24
+    task: EUR-C
+    expiry: 2026-10-01
+  - path: frontend/vite.config.ts
+    owner: EUR-LANE-B
+    exclusive: true
+    scope: EUR-WAVE base / + dev proxy (dual-serve root and /alt)
+    since: 2026-09-24
+    task: EUR-B
+    expiry: 2026-10-01
+  - path: frontend/src/main.tsx
+    owner: EUR-LANE-B
+    exclusive: true
+    scope: EUR-WAVE runtime router basename (pathname-driven /alt or /)
+    since: 2026-09-24
+    task: EUR-B
+    expiry: 2026-10-01
+  - path: scripts/build/update_helpers.py
+    owner: EUR-LANE-C
+    exclusive: true
+    scope: EUR-WAVE narrow scanner-precision fix - inherited false positive where
+      the all-caps env-var NAME NSE_GATEWAY_API_KEY trips SECRET_PATTERNS[0];
+      token_guard + private-key paths untouched, positive regression test required
+    since: 2026-09-24
+    task: EUR-C
+    expiry: 2026-10-01
+  # --- i18n-COMPLETE WAVE (2026-09-24, UI-I18N-COMPLETE) --------------------
+  # Base: bbbec186 (= origin/main tip at spawn). Integration branch
+  # agent/hermes/i18n-complete. Authoritative per-lane ownership table:
+  # C:/Users/Capsizer/source/repos/i18n-complete-wave/CONTRACT.md
+  - path: frontend/src/features/decision-trace/
+    owner: UI-I18N-DT
+    exclusive: true
+    scope: i18n-COMPLETE lane DT - decision-trace i18n.ts + ui/** (10 files)
+    since: 2026-09-24
+    task: TASK-I18N-COMPLETE
+    expiry: 2026-10-01
+  - path: frontend/src/features/dependency/
+    owner: UI-I18N-A
+    exclusive: true
+    scope: i18n-COMPLETE lane A - features/{dependency,incidents,factory,governance,research}
+    since: 2026-09-24
+    task: TASK-I18N-COMPLETE
+    expiry: 2026-10-01
+  - path: frontend/src/features/ai-analysis/
+    owner: UI-I18N-B
+    exclusive: true
+    scope: i18n-COMPLETE lane B - features/{ai-analysis,control-center,config,health,command-center,debug}
+    since: 2026-09-24
+    task: TASK-I18N-COMPLETE
+    expiry: 2026-10-01
+  - path: frontend/src/pages/
+    owner: UI-I18N-C
+    exclusive: true
+    scope: i18n-COMPLETE lane C - frontend/src/pages/** + frontend/src/components/**
+    since: 2026-09-24
+    task: TASK-I18N-COMPLETE
+    expiry: 2026-10-01
+  - path: frontend/src/features/account/
+    owner: UI-I18N-D
+    exclusive: true
+    scope: i18n-COMPLETE lane D - features/{account,database,liquidity,marketplace,model-studio,news,position-adviser,provisioning,rules}
+    since: 2026-09-24
+    task: TASK-I18N-COMPLETE
+    expiry: 2026-10-01
+  - path: Web/
+    owner: UI-I18N-WEB
+    exclusive: true
+    scope: i18n-COMPLETE lane WEB - legacy dashboard per-panel i18n (incl. Web/ux_i18n.js append-only)
+    since: 2026-09-24
+    task: TASK-I18N-COMPLETE
+    expiry: 2026-10-01
+  - path: tests/js/
+    owner: UI-I18N-GATE
+    exclusive: true
+    scope: i18n-COMPLETE lane GATE - NEW tests/js/frontend_i18n_*.test.js files only
+    since: 2026-09-24
+    task: TASK-I18N-COMPLETE
+    expiry: 2026-10-01
+  - path: src/nexus_scalp/web/diagnostics_state_routes.py
+    owner: Hermes-CFGUI
+    exclusive: true
+    scope: TASK-CFGUI-001 /alt/config backend (config mask + validate dry-run + mode matrix guards; released — task DONE, PR #370 merged)
+    since: 2026-09-23
+    task: TASK-CFGUI-001
+    expiry: 2026-09-24
+  - path: frontend/src/features/config/
+    owner: Hermes-CFGUI
+    exclusive: true
+    scope: TASK-CFGUI-001 /alt/config tab UI/UX (ConfigPage hero/mode rail, settings.css, validate wiring; released — task DONE, PR #370 merged)
+    since: 2026-09-23
+    task: TASK-CFGUI-001
+    expiry: 2026-09-24
+  - path: scripts/ci/check_ml_contract_drift.py
+    owner: AGENT-GIT
+    exclusive: true
+    scope: ML-CI-002 ML contract drift gate (released — task DONE, PR opened)
+    since: 2026-09-21
+    task: ML-CI-002
+    expiry: 2026-09-21
+  - path: src/nexus_scalp/research/calibration.py
+    owner: AGENT-ML-VALIDATION
+    exclusive: true
+    scope: ML-VAL-002 probability calibration & ECE (released — task DONE, PR opened)
+    since: 2026-09-21
+    task: ML-VAL-002
+    expiry: 2026-09-21
+  - path: tests/unit/test_robustness_stress_scenarios.py
+    owner: AGENT-ML-VALIDATION
+    exclusive: true
+    scope: ML-VAL-003 robustness stress battery (GATE8 hardening)
+    since: 2026-09-20
+    task: ML-VAL-003
+    expiry: 2026-09-21
+  - path: src/nexus_scalp/training/optimizers.py
+    owner: AGENT-ML-TRAIN
+    exclusive: true
+    scope: ML-TRAIN-003 optimizer & LR-scheduler factory (AdamW + Cosine Restarts) — RELEASED (task DONE, PR opened)
+    since: 2026-09-21
+    task: ML-TRAIN-003
+    expiry: 2026-09-21
+  - path: tests/unit/test_optimizers_schedulers.py
+    owner: AGENT-ML-TRAIN
+    exclusive: true
+    scope: ML-TRAIN-003 optimizer & scheduler test battery — RELEASED (task DONE, PR opened)
+    since: 2026-09-21
+    task: ML-TRAIN-003
+    expiry: 2026-09-21
+  - path: scripts/ci/check_merge_marker_residue.py
+    owner: AGENT-QA
+    exclusive: true
+    scope: ML-QA-005 diff3 merge-marker residue guard + duplicate task-row detection (new gate; RELEASED — task DONE, PR opened)
+    since: 2026-09-23
+    task: ML-QA-005
+    expiry: 2026-09-24
+  - path: agents/taskboard.md
+    owner: AGENT-QA
+    exclusive: true
+    scope: ML-QA-005 remove 3 diff3 marker lines (328/391/441) + duplicate ML-CI-002 row (RELEASED — task DONE, PR opened)
+    since: 2026-09-23
+    task: ML-QA-005
+    expiry: 2026-09-24
+  - path: docs/ml-system/06_TASK_LEDGER.md
+    owner: AGENT-QA
+    exclusive: true
+    scope: ML-QA-005 remove diff3 marker line 83 + 2 duplicate ML-CI-002 rows (RELEASED — task DONE, PR opened)
+    since: 2026-09-23
+    task: ML-QA-005
+    expiry: 2026-09-24
+  - path: src/nexus_scalp/database/
+    owner: Hermes-DBFABRIC
+    exclusive: true
+    scope: TASK-DB-FABRIC-COMPLETE Database Fabric master wave (read-only audit phase first; implementation lanes file-disjoint; PR #412 driver hunks + agent/hermes/db-provider-pro UI work are FOREIGN — coordinate, never overwrite)
+    since: 2026-09-24
+    task: TASK-DB-FABRIC-COMPLETE
+    expiry: 2026-09-27
+  - path: src/nexus_scalp/adapters/database/
+    owner: Hermes-DBFABRIC
+    exclusive: true
+    scope: TASK-DB-FABRIC-COMPLETE read/write plane + repository facade surface (audit phase; foreign WIP respected)
+    since: 2026-09-24
+    task: TASK-DB-FABRIC-COMPLETE
+    expiry: 2026-09-27
+  - path: tests/unit/test_fabric_*.py
+    owner: Hermes-DBFABRIC
+    exclusive: true
+    scope: TASK-DB-FABRIC-COMPLETE fabric guard/contract tests (new + owned)
+    since: 2026-09-24
+    task: TASK-DB-FABRIC-COMPLETE
+    expiry: 2026-09-27
+  - path: src/nexus_scalp/cli/db_commands.py
+    owner: Hermes-DBFABRIC
+    exclusive: true
+    scope: TASK-DB-FABRIC-COMPLETE db doctor/status/migrate/verify/switch CLI surface
+    since: 2026-09-24
+    task: TASK-DB-FABRIC-COMPLETE
+    expiry: 2026-09-27
+# - src/nexus_scalp/models/attention.py + src/nexus_scalp/models/attention_ablation.py
+#   (ML-ARCH-003, AGENT-ML-ARCH) — released, PR opened
+# - src/nexus_scalp/model_generation/architectures.py + tests/unit/test_causal_conv_invariants.py
+#   (ML-ARCH-002, AGENT-ML-ARCH) — released, PR #351 opened
+
+# Released this cycle:
+# - src/nexus_scalp/models/attention.py + src/nexus_scalp/models/attention_ablation.py
+#   (ML-ARCH-003, AGENT-ML-ARCH) — released, PR #354 opened
+# - .github/workflows/nightly-ml-benchmark.yml
+#   + tests/integration/test_walk_forward_pipeline_real.py (ML-CI-001, AGENT-QA)
+#   — released, PR opened
+
+# - src/nexus_scalp/model_lifecycle/gates.py
+#   + src/nexus_scalp/model_lifecycle/orchestrator.py
+#   + tests/unit/test_bug308c_gate11_artifact_integrity.py (BUG-308C, AGENT-GOVERNANCE)
+#   — released, PR #381 opened
+# Locked-by-convention paths (from bugs.md / skill.md activity):
+# - src/nexus_scalp/application/live_engine.py  (hot path; INV-001/INV-008 review required)
+# - src/nexus_scalp/execution/order_manager.py  (BUG-081 forensics in progress, snapshot 2026-08-18)
+# - src/nexus_scalp/signals/policy.py           (BUG-054 payload contract; stale test trap)
+# - src/nexus_scalp/settings/                   (BUG-077/080/072: Telegram credentials MUST route via settings_service, INV-010)
+# - adapters/mt5/ and feature schema            (INV-009/INV-011/INV-012 discipline)
+
+# Lock registration template:
+# exclusive_locks:
+#   - path: src/nexus_scalp/execution/order_manager.py
+#     owner: Hermes-Execution
+#     exclusive: true
+#     scope: split-fill lineage fix
+#     since: 2026-08-18
+
+  # --- END-USER RELEASE LANE (2026-09-24, TASK-EUP-RELEASE-001) ----------
+  # Base: 5c38c3ef (= origin/main tip). Lane branch
+  # agent/release/eup-release-lane, worktree nse-eup-lane.
+  # Scope: CLI help-surface identity (prog_name) across entry points.
+  - path: src/nexus_scalp/release/metadata.py
+    owner: HERMES-EUP-RELEASE
+    exclusive: true
+    scope: TASK-EUP-RELEASE-001 canonical CLI_PROGRAM_NAME constant (released — task DONE, PR #417 merged as c9851b51)
+    since: 2026-09-24
+    task: TASK-EUP-RELEASE-001
+    expiry: 2026-10-01
+  - path: src/nexus_scalp/cli/help_command.py
+    owner: HERMES-EUP-RELEASE
+    exclusive: true
+    scope: TASK-EUP-RELEASE-001 nexus help word-form surface (audit; unchanged) (released — task DONE, PR #417 merged as c9851b51)
+    since: 2026-09-24
+    task: TASK-EUP-RELEASE-001
+    expiry: 2026-10-01
+  - path: tests/cli/test_cli_subprocess.py
+    owner: HERMES-EUP-RELEASE
+    exclusive: true
+    scope: TASK-EUP-RELEASE-001 program-name invariance golden tests (released — task DONE, PR #417 merged as c9851b51)
+    since: 2026-09-24
+    task: TASK-EUP-RELEASE-001
+    expiry: 2026-10-01
+
+  # --- RESIDUE-POSIX LANE (2026-09-24, TASK-RESIDUE-POSIX-001) ------------
+  # Base: cbabadae (= origin/main tip). Lane branch
+  # agent/ci/residue-posix-paths, worktree nse-residue-posix.
+  # Scope: Windows path-separator regression in the merge-marker residue gate.
+  - path: scripts/ci/check_merge_marker_residue.py
+    owner: HERMES-RESIDUE-POSIX
+    exclusive: true
+    scope: TASK-RESIDUE-POSIX-001 POSIX-canonical diagnostic paths (str -> as_posix at the single derivation site)
+    since: 2026-09-24
+    task: TASK-RESIDUE-POSIX-001
+    expiry: 2026-10-01
+    status: released  # PR #423 merged as squash 5ad2d2f7
+  - path: tests/unit/test_merge_marker_residue.py
+    owner: HERMES-RESIDUE-POSIX
+    exclusive: true
+    scope: TASK-RESIDUE-POSIX-001 Windows regression coverage for the residue gate
+    since: 2026-09-24
+    task: TASK-RESIDUE-POSIX-001
+    expiry: 2026-10-01
+    status: released  # PR #423 merged as squash 5ad2d2f7

@@ -1,0 +1,496 @@
+name: Tests (macOS, manual)
+
+# ---------------------------------------------------------------------------
+# macOS TEST SUITE — manual execution only (CI runner-routing architecture,
+# 2026-11). Never scheduled by an ordinary PR or push event.
+#
+# This workflow REPLACES the former tests-macos-compat.yml (weekly schedule
+# + dispatch, advisory). The full macOS critical suite is fully preserved
+# and available on demand here; the weekly cron is deliberately REMOVED —
+# macOS is excluded from automatic CI per the runner-routing architecture.
+# When the suite is needed, run it manually (Actions → tests-macos.yml →
+# Run workflow); the evidence artifact is the same this file always
+# produced.
+#
+# Self-hosted-ready: when the repository variable ENABLE_MACOS_SELF_HOSTED
+# is "true" AND an online+idle runner matching (self-hosted, macOS, ARM64)
+# exists, the suite runs there. Otherwise it runs on the github-hosted
+# macos-latest fallback. Flipping the flag is the ONLY action needed to
+# adopt a self-hosted macOS runner — no workflow edit, no redesign.
+#
+# ARCHITECTURE NOTE (ARM64 vs x64). macos-latest is Apple Silicon (ARM64)
+# since GitHub's runner fleet refresh; the macOS self-hosted label set is
+# deliberately (self-hosted, macOS, ARM64) so both classes share ONE
+# architecture and a test verdict means the same thing on either. A
+# self-hosted Intel Mac must be registered with (self-hosted, macOS, X64)
+# instead, and its fallback image must be macos-13 (the last x64 image) —
+# macos-latest would silently change the architecture under the suite.
+# That is the one line to edit in scripts/ci/runner_config.py; no workflow
+# change is required.
+#
+# Fork-safety: workflow_dispatch requires write access to the repository,
+# so a fork contributor cannot route code onto a persistent self-hosted
+# macOS machine.
+# ---------------------------------------------------------------------------
+
+on:
+  schedule:
+    # Semi-monthly cross-platform sweep (1st & 15th, 07:17 UTC) — the
+    # same cadence as tests-os.yml and tests-windows.yml. macOS runs the
+    # FULL suite here, never on PRs: Quality owns PR test execution, and
+    # this workflow has no push/pull_request trigger (the
+    # `Py Tests (macos-latest)` check on a PR is a routing notice from
+    # tests-os.yml, not a test run — no macOS runner is borrowed on a
+    # PR). Same treatment as Windows: schedule + dispatch only.
+    - cron: "17 7 1,15 * *"
+  workflow_dispatch:
+    inputs:
+      full_suite:
+        description: "Run the FULL critical suite (default: macOS-skewed fast lane)"
+        type: boolean
+        default: false
+      runner_class:
+        description: "Force a runner class: auto | self-hosted | github-hosted"
+        type: string
+        default: "auto"
+
+permissions:
+  contents: read
+
+# Manual runs should not be cancelled by a subsequent dispatch of the same
+# ref — a user is waiting on the result.
+concurrency:
+  group: tests-macos-manual-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: "3.11"
+  NSE_RUNNER_MACOS_SELF_HOSTED_LABELS: "self-hosted,macOS,ARM64"
+  NSE_RUNNER_MACOS_HOSTED: "macos-latest"
+  # Feature flag (repository variable, default disabled).
+  ENABLE_MACOS_SELF_HOSTED: ${{ vars.ENABLE_MACOS_SELF_HOSTED }}
+  TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+  USER_ID: ${{ secrets.USER_ID }}
+
+jobs:
+  # -------------------------------------------------------------------------
+  # Preflight: macOS runner availability (GitHub-hosted infrastructure).
+  # -------------------------------------------------------------------------
+  runner-select:
+    name: Runner Selector (macos)
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      runner_class: ${{ steps.select.outputs.runner_class }}
+      self_hosted_eligible: ${{ steps.select.outputs.self_hosted_eligible }}
+      selection_reason: ${{ steps.select.outputs.selection_reason }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Select runner class (availability preflight)
+        id: select
+        uses: ./.github/actions/runner-select
+        env:
+          NSE_RUNNER_STATUS_TOKEN: ${{ secrets.NSE_RUNNER_STATUS_TOKEN }}
+        with:
+          platform: macos
+          # workflow_dispatch is trusted (write-access users only).
+          untrusted: false
+
+  resolve-class:
+    name: Resolve runner class (macos)
+    needs: runner-select
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      runner_class: ${{ steps.resolve.outputs.runner_class }}
+      reason: ${{ steps.resolve.outputs.reason }}
+    steps:
+      - name: Resolve
+        id: resolve
+        shell: bash
+        env:
+          SELECT_CLASS_OUT: ${{ needs.runner-select.outputs.runner_class }}
+          SELECT_REASON_OUT: ${{ needs.runner-select.outputs.selection_reason }}
+          INPUT_RUNNER_CLASS: ${{ inputs.runner_class }}
+        run: |
+          set -euo pipefail
+          AUTO="$SELECT_CLASS_OUT"
+          FORCE="$INPUT_RUNNER_CLASS"
+          CLASS="$AUTO"
+          REASON="auto: $SELECT_REASON_OUT"
+          if [ "$FORCE" = "self-hosted" ] || [ "$FORCE" = "github-hosted" ]; then
+            CLASS="$FORCE"
+            REASON="manual override (runner_class input): $FORCE (auto was: $AUTO)"
+          fi
+          echo "runner_class=$CLASS" >> "$GITHUB_OUTPUT"
+          echo "reason=$REASON" >> "$GITHUB_OUTPUT"
+          echo "::notice::macos runner class: $CLASS — $REASON"
+
+  # -------------------------------------------------------------------------
+  # macOS, SELF-HOSTED leg — only when ENABLE_MACOS_SELF_HOSTED=true AND
+  # the preflight found an online+idle (self-hosted, macOS, ARM64) runner.
+  # Mutually exclusive with the hosted leg: exactly one reports.
+  # -------------------------------------------------------------------------
+  tests-macos-self-hosted:
+    name: Py Tests (macos-latest, self-hosted)
+    needs: [runner-select, resolve-class]
+    if: ${{ always() && needs.resolve-class.outputs.runner_class == 'self-hosted' }}
+    runs-on: [self-hosted, macOS, ARM64]
+    timeout-minutes: 60
+    env:
+      NSE_RUNNER_CLASS: "self-hosted"
+      NSE_SELECTION_REASON: ${{ needs.resolve-class.outputs.reason }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Runner selection record
+        shell: bash
+        run: |
+          echo "::notice::Py Tests (macos) on SELF-HOSTED (labels: self-hosted,macOS,ARM64) runner. Reason: $NSE_SELECTION_REASON"
+          echo "runner_class=self-hosted" >> "$GITHUB_ENV"
+
+      # No actions/setup-python here. On the self-hosted runner it cannot
+      # install 3.11 (no toolcache, no hosted image) and its silent fallback
+      # leaves the SYSTEM interpreter active — the PEP-668 externally-managed
+      # trap this lane hit on its first self-hosted run (2026-11-07).
+      # astral-sh/setup-uv provisions the exact pinned Python into
+      # UV_PYTHON_INSTALL_DIR (the runner user's persistent home) and the step
+      # below builds the project venv from it.
+
+      - name: Install uv (pinned — the canonical lock tool)
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.12.10"
+          enable-cache: true
+          cache-dependency-glob: requirements.lock
+
+      - name: Install via lock (hash-verified requirements.lock)
+        id: env
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Deterministic environment: uv provisions the EXACT Python and
+          # installs into a project venv. `--system` is deliberately NOT used:
+          # a self-hosted runner's system Python is PEP-668 externally
+          # managed (uv refuses to write there), and its version is not
+          # guaranteed. uv downloads 3.11 once into UV_PYTHON_INSTALL_DIR
+          # (the runner user's persistent home, survives jobs and restarts),
+          # so warm runs pay nothing.
+          # The venv name binds to the LOCKFILE HASH + Python version: a
+          # branch with different deps or a different interpreter can never
+          # reuse a stale environment (the workspace is wiped anyway; this
+          # guard also fails closed on a mid-job lock switch).
+          VENV_KEY="$(sha256sum requirements.lock | cut -c1-16)-py${{ env.PYTHON_VERSION }}"
+          VENV_DIR=".venv-$VENV_KEY"
+          uv venv --python "${{ env.PYTHON_VERSION }}" "$VENV_DIR"
+          VIRTUAL_ENV="$PWD/$VENV_DIR" uv pip install -r requirements.lock
+          VIRTUAL_ENV="$PWD/$VENV_DIR" uv pip install --no-deps -e .
+          # Put the venv first on PATH so every later `python`/`pytest` call
+          # resolves into it, and record it for the report below.
+          echo "$PWD/$VENV_DIR/bin" >> "$GITHUB_PATH"
+          echo "venv_dir=$VENV_DIR" >> "$GITHUB_OUTPUT"
+          echo "venv_python=$("$VENV_DIR/bin/python" -c 'import sys; print(sys.version.split()[0])')" >> "$GITHUB_OUTPUT"
+
+      - name: Report environment (cache-reuse evidence)
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          echo "## Environment (runner_class=${{ env.NSE_RUNNER_CLASS }})" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "| field | value |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| --- | --- |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| venv | ${{ steps.env.outputs.venv_dir }} |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| python | ${{ steps.env.outputs.venv_python }} |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| UV_CACHE_DIR | \`$UV_CACHE_DIR\` |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| UV_PYTHON_INSTALL_DIR | \`$UV_PYTHON_INSTALL_DIR\` |" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Decide lane (classifier + event policy)
+        id: lane
+        shell: bash
+        # full_suite dispatch input forces FULL; otherwise the Windows-skew
+        # fast lane runs. NSE_FORCE_FULL_SUITE is read by decide_os_lane.bash.
+        env:
+          NSE_FORCE_FULL_SUITE: ${{ inputs.full_suite }}
+        run: scripts/ci/decide_os_lane.bash macos
+
+      - name: Run C-planned targeted subset (default dispatch lane)
+        if: steps.lane.outputs.mode == 'SKEW'
+        shell: bash
+        env:
+          PLAN_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          PLAN_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set +e
+          # Change-based selection only: the C17 engine plans, Python
+          # executes. No fixed list runs anymore (windows_skew_suite.txt
+          # stays only as the T3 tier manifest for the protection ledger).
+          # cmake is preinstalled on hosted runners; on self-hosted tiers
+          # the portable wheel from the venv (already first on PATH)
+          # covers it. run_test_plan.py builds + verifies the engine.
+          if ! command -v cmake >/dev/null 2>&1; then
+            uv pip install --quiet cmake || true
+            for d in "$PWD/${{ steps.env.outputs.venv_dir }}/bin" "$PWD/${{ steps.env.outputs.venv_dir }}/Scripts" "$HOME/.local/bin"; do
+              if [ -x "$d/cmake" ] || [ -x "$d/cmake.exe" ]; then export PATH="$d:$PATH"; break; fi
+            done
+          fi
+          # Shallow checkouts cannot compute the PR merge-base; fetch base
+          # + head explicitly, bloblessly (commits+trees only, ~5 MiB).
+          # A bare `git fetch origin` only brings the default branch, and
+          # the engine's three-dot diff needs both SHAs as objects.
+          # HEAD is the REAL PR head, not github.sha: on pull_request
+          # github.sha is the ephemeral merge commit, which the depth-1
+          # checkout leaves shallow-grafted, so the diff finds no merge
+          # base and the planner fails rc=3 (2026-11-09).
+          BASE="$PLAN_BASE_SHA"
+          case "$BASE" in ""|0000000000000000000000000000000000000000) BASE="$(git rev-parse HEAD~1 2>/dev/null || echo "")";; esac
+          HEAD="$PLAN_HEAD_SHA"
+          git fetch -q --filter=blob:none --no-tags origin "$BASE" "$HEAD" 2>/dev/null || git fetch -q --no-tags origin "$BASE" "$HEAD" 2>/dev/null || true
+          XDIST="$(python -c 'import os; print(os.cpu_count() or 2)')"
+          if [ "$XDIST" -gt 8 ]; then XDIST=8; fi
+          python scripts/ci/run_test_plan.py \
+            --repo-root . \
+            --base "$BASE" \
+            --head "$HEAD" \
+            --event "${{ github.event_name }}" \
+            --mode targeted \
+            --native-binary scripts/ci/native/build/nse-ci-engine \
+            --xdist "$XDIST" \
+            --pytest-extra "-q --tb=short --junitxml=pytest-os-skew.txt.xml" \
+            --out-dir test-plan-os
+          rc=$?
+          echo "CRIT_RC=$rc" >> "$GITHUB_ENV"
+          exit $rc
+
+      - name: Run Full Critical Suite (full_suite=true)
+        if: steps.lane.outputs.mode == 'FULL'
+        shell: bash
+        run: |
+          set +e
+          python -c "import pathlib, subprocess, sys; p = pathlib.Path('tests/critical_suite.txt'); lines = [l.strip() for l in p.read_text().splitlines() if l.strip() and not l.startswith('#')]; sys.exit(subprocess.run(['pytest'] + lines + ['-n', 'auto', '--dist', 'loadgroup', '--cov=src', '--cov-report=term-missing', '-q']).returncode)" \
+                 > "pytest-macos.txt" 2>&1
+          rc=$?
+          echo "CRIT_RC=$rc" >> "$GITHUB_ENV"
+          cat "pytest-macos.txt" | tail -60
+          exit $rc
+
+      - name: Lane report (always — required-context honesty contract)
+        if: always()
+        shell: bash
+        run: |
+          MODE="${{ steps.lane.outputs.mode }}"
+          if [ "$MODE" = "SKIP-REPORT" ]; then
+            echo "## Py Tests (windows, self-hosted): GREEN — lane classifier decided no execution required" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ -z "${CRIT_RC+set}" ]; then
+            echo "::error::mode=$MODE but pytest step never produced a result — failing closed"
+            exit 1
+          fi
+          echo "## Py Tests (windows, self-hosted): mode=$MODE rc=$CRIT_RC" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$CRIT_RC" -eq 0 ]
+
+      - name: Upload Windows suite evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: macos-manual-suite-self-hosted-${{ github.run_id }}
+          path: |
+            pytest-macos.txt
+            pytest-os-skew.txt.xml
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Telegram - OS tests finished
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          python scripts/ci/telegram_notify.py --results ci-results os-finished --os "macos-self-hosted" || true
+
+  # -------------------------------------------------------------------------
+  # macOS, GITHUB-HOSTED fallback leg — flag disabled (default), runner
+  # offline/busy, credential missing, or API error.
+  # -------------------------------------------------------------------------
+  tests-macos-hosted:
+    name: Py Tests (macos-latest, hosted)
+    needs: [runner-select, resolve-class]
+    if: ${{ always() && needs.resolve-class.outputs.runner_class != 'self-hosted' }}
+    # runs-on may not use the `env` context; value centralized in
+    # scripts/ci/runner_config.py (NSE_RUNNER_MACOS_HOSTED).
+    runs-on: macos-latest
+    timeout-minutes: 60
+    env:
+      NSE_RUNNER_CLASS: "github-hosted"
+      NSE_SELECTION_REASON: ${{ needs.resolve-class.outputs.reason }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Runner selection record
+        shell: bash
+        run: |
+          echo "::notice::Py Tests (macos) on GITHUB-HOSTED runner. Reason: $NSE_SELECTION_REASON"
+          echo "runner_class=github-hosted" >> "$GITHUB_ENV"
+
+      # No actions/setup-python here. On the self-hosted runner it cannot
+      # install 3.11 (no toolcache, no hosted image) and its silent fallback
+      # leaves the SYSTEM interpreter active — the PEP-668 externally-managed
+      # trap this lane hit on its first self-hosted run (2026-11-07).
+      # astral-sh/setup-uv provisions the exact pinned Python into
+      # UV_PYTHON_INSTALL_DIR (the runner user's persistent home) and the step
+      # below builds the project venv from it.
+
+      - name: Install uv (pinned — the canonical lock tool)
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.12.10"
+          # GitHub-hosted ephemeral runner: the Actions cache is inert here
+          # (the machine is discarded), and enabling it would alias this job's
+          # cache key with the self-hosted machine's system-Python key.
+
+      - name: Install via lock (hash-verified requirements.lock)
+        id: env
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Deterministic environment: uv provisions the EXACT Python and
+          # installs into a project venv. `--system` is deliberately NOT used:
+          # a self-hosted runner's system Python is PEP-668 externally
+          # managed (uv refuses to write there), and its version is not
+          # guaranteed. uv downloads 3.11 once into UV_PYTHON_INSTALL_DIR
+          # (the runner user's persistent home, survives jobs and restarts),
+          # so warm runs pay nothing.
+          # The venv name binds to the LOCKFILE HASH + Python version: a
+          # branch with different deps or a different interpreter can never
+          # reuse a stale environment (the workspace is wiped anyway; this
+          # guard also fails closed on a mid-job lock switch).
+          VENV_KEY="$(sha256sum requirements.lock | cut -c1-16)-py${{ env.PYTHON_VERSION }}"
+          VENV_DIR=".venv-$VENV_KEY"
+          uv venv --python "${{ env.PYTHON_VERSION }}" "$VENV_DIR"
+          VIRTUAL_ENV="$PWD/$VENV_DIR" uv pip install -r requirements.lock
+          VIRTUAL_ENV="$PWD/$VENV_DIR" uv pip install --no-deps -e .
+          # Put the venv first on PATH so every later `python`/`pytest` call
+          # resolves into it, and record it for the report below.
+          echo "$PWD/$VENV_DIR/bin" >> "$GITHUB_PATH"
+          echo "venv_dir=$VENV_DIR" >> "$GITHUB_OUTPUT"
+          echo "venv_python=$("$VENV_DIR/bin/python" -c 'import sys; print(sys.version.split()[0])')" >> "$GITHUB_OUTPUT"
+
+      - name: Report environment (cache-reuse evidence)
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          echo "## Environment (runner_class=${{ env.NSE_RUNNER_CLASS }})" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "| field | value |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| --- | --- |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| venv | ${{ steps.env.outputs.venv_dir }} |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| python | ${{ steps.env.outputs.venv_python }} |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| UV_CACHE_DIR | \`$UV_CACHE_DIR\` |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| UV_PYTHON_INSTALL_DIR | \`$UV_PYTHON_INSTALL_DIR\` |" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Decide lane (classifier + event policy)
+        id: lane
+        shell: bash
+        # full_suite dispatch input forces FULL; otherwise the Windows-skew
+        # fast lane runs. NSE_FORCE_FULL_SUITE is read by decide_os_lane.bash.
+        env:
+          NSE_FORCE_FULL_SUITE: ${{ inputs.full_suite }}
+        run: scripts/ci/decide_os_lane.bash macos
+
+      - name: Run C-planned targeted subset (default dispatch lane)
+        if: steps.lane.outputs.mode == 'SKEW'
+        shell: bash
+        env:
+          PLAN_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          PLAN_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set +e
+          # Change-based selection only: the C17 engine plans, Python
+          # executes. No fixed list runs anymore (windows_skew_suite.txt
+          # stays only as the T3 tier manifest for the protection ledger).
+          # cmake is preinstalled on hosted runners; on self-hosted tiers
+          # the portable wheel from the venv (already first on PATH)
+          # covers it. run_test_plan.py builds + verifies the engine.
+          if ! command -v cmake >/dev/null 2>&1; then
+            uv pip install --quiet cmake || true
+            for d in "$PWD/${{ steps.env.outputs.venv_dir }}/bin" "$PWD/${{ steps.env.outputs.venv_dir }}/Scripts" "$HOME/.local/bin"; do
+              if [ -x "$d/cmake" ] || [ -x "$d/cmake.exe" ]; then export PATH="$d:$PATH"; break; fi
+            done
+          fi
+          # Shallow checkouts cannot compute the PR merge-base; fetch base
+          # + head explicitly, bloblessly (commits+trees only, ~5 MiB).
+          # A bare `git fetch origin` only brings the default branch, and
+          # the engine's three-dot diff needs both SHAs as objects.
+          # HEAD is the REAL PR head, not github.sha: on pull_request
+          # github.sha is the ephemeral merge commit, which the depth-1
+          # checkout leaves shallow-grafted, so the diff finds no merge
+          # base and the planner fails rc=3 (2026-11-09).
+          BASE="$PLAN_BASE_SHA"
+          case "$BASE" in ""|0000000000000000000000000000000000000000) BASE="$(git rev-parse HEAD~1 2>/dev/null || echo "")";; esac
+          HEAD="$PLAN_HEAD_SHA"
+          git fetch -q --filter=blob:none --no-tags origin "$BASE" "$HEAD" 2>/dev/null || git fetch -q --no-tags origin "$BASE" "$HEAD" 2>/dev/null || true
+          XDIST="$(python -c 'import os; print(os.cpu_count() or 2)')"
+          if [ "$XDIST" -gt 8 ]; then XDIST=8; fi
+          python scripts/ci/run_test_plan.py \
+            --repo-root . \
+            --base "$BASE" \
+            --head "$HEAD" \
+            --event "${{ github.event_name }}" \
+            --mode targeted \
+            --native-binary scripts/ci/native/build/nse-ci-engine \
+            --xdist "$XDIST" \
+            --pytest-extra "-q --tb=short --junitxml=pytest-os-skew.txt.xml" \
+            --out-dir test-plan-os
+          rc=$?
+          echo "CRIT_RC=$rc" >> "$GITHUB_ENV"
+          exit $rc
+
+      - name: Run Full Critical Suite (full_suite=true)
+        if: steps.lane.outputs.mode == 'FULL'
+        shell: bash
+        run: |
+          set +e
+          python -c "import pathlib, subprocess, sys; p = pathlib.Path('tests/critical_suite.txt'); lines = [l.strip() for l in p.read_text().splitlines() if l.strip() and not l.startswith('#')]; sys.exit(subprocess.run(['pytest'] + lines + ['-n', 'auto', '--dist', 'loadgroup', '--cov=src', '--cov-report=term-missing', '-q']).returncode)" \
+                 > "pytest-macos.txt" 2>&1
+          rc=$?
+          echo "CRIT_RC=$rc" >> "$GITHUB_ENV"
+          cat "pytest-macos.txt" | tail -60
+          exit $rc
+
+      - name: Lane report (always — required-context honesty contract)
+        if: always()
+        shell: bash
+        run: |
+          MODE="${{ steps.lane.outputs.mode }}"
+          if [ "$MODE" = "SKIP-REPORT" ]; then
+            echo "## Py Tests (windows, github-hosted): GREEN — lane classifier decided no execution required" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ -z "${CRIT_RC+set}" ]; then
+            echo "::error::mode=$MODE but pytest step never produced a result — failing closed"
+            exit 1
+          fi
+          echo "## Py Tests (windows, github-hosted): mode=$MODE rc=$CRIT_RC" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$CRIT_RC" -eq 0 ]
+
+      - name: Upload Windows suite evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: macos-manual-suite-github-hosted-${{ github.run_id }}
+          path: |
+            pytest-macos.txt
+            pytest-os-skew.txt.xml
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Telegram - OS tests finished
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          python scripts/ci/telegram_notify.py --results ci-results os-finished --os "macos-github-hosted" || true

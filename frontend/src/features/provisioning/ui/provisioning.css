@@ -1,0 +1,863 @@
+/**
+ * features/provisioning/ui/provisioning.css
+ *
+ * First-Run Model Preparation — layout & callout styles for ProvisioningPage.
+ * Namespace: .pv-* (styling law: feature-scoped, consumes theme.css tokens
+ * only — no hardcoded colors, logical properties for RTL correctness).
+ *
+ * Provisioning UI/UX wave extension: house hero header (.pv-hero family —
+ * structure mirrors the rules feature's .rl-hero), environment checklist
+ * (.pv-checks), slot fact rows (.pv-fact), run lifecycle (.pv-stepper +
+ * .pv-step states, .pv-elapsed, .pv-meta), inline validation (.pv-hint),
+ * dismissible banners (.pv-dismiss), dataset browser (.pv-ds family) and
+ * in-panel sub-section headings (.pv-section).
+ *
+ * INVARIANTS: selectors stay inside the wave-frozen class inventory — the
+ * contracted .pv-* classes, their descendants (.dot/.d/.word and the title's
+ * glyph slot per contract §5), shared tone modifiers (.good/.warn/.bad/.ok/
+ * .head/.is-*) and shared primitives (.panel .banner .btn .input .kv .badge
+ * .inline-mono). No Tailwind utilities. Colors: theme.css tokens or
+ * token-equivalent rgba()/color-mix() tints only — zero new hex.
+ * Responsive collapse: 1100px (grid → 1col), 640px (hero side hidden,
+ * paddings tightened). prefers-reduced-motion honored.
+ *
+ * EXTEND: a new .pv-* class must be added to the wave contract's frozen
+ * inventory (lane1-page + lane2-css together) before it is styled here.
+ */
+
+/* ------------------------------ Page & grid ------------------------------ */
+.pv-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--panel-gap);
+}
+
+/* Grid rows own their rhythm — drop the stack's .panel margin inside. */
+.pv-page .panel,
+.pv-grid .panel { margin-block-end: 0; }
+
+/* Two-column card grid (environment / official model). */
+.pv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 1100px) {
+  .pv-grid { grid-template-columns: 1fr; }
+}
+
+/* ------------------------------ Hero ------------------------------ */
+/* House hero pattern (contract §5): copy of the rules feature's .rl-hero —
+   kicker/title/desc/chips on the main side, truth shield on the side. */
+.pv-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 20px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background:
+    radial-gradient(460px 190px at 6% -40%, rgba(65, 166, 242, 0.17), transparent 70%),
+    radial-gradient(380px 170px at 94% -30%, rgba(157, 123, 240, 0.14), transparent 70%),
+    linear-gradient(180deg, var(--elevate-hi), transparent 45%),
+    var(--bg-panel);
+  box-shadow: var(--elev-1);
+}
+/* hairline spectrum along the top edge */
+.pv-hero::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(65, 166, 242, 0.55), rgba(157, 123, 240, 0.45), transparent);
+}
+.pv-hero-main { min-inline-size: 0; }
+
+.pv-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.pv-kicker .dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(65, 166, 242, 0.85);
+}
+
+.pv-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 8px 0 5px;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+/* title glyph/mark slot (contract §5: "glyph/mark + .word" — canonical
+   reference .rl-title .glyph; styles apply only if the page emits one) */
+.pv-title .glyph,
+.pv-title .mark {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-strong);
+  background: rgba(65, 166, 242, 0.10);
+  border: 1px solid rgba(65, 166, 242, 0.45);
+  border-radius: 9px;
+  padding: 4px 9px;
+  box-shadow: 0 0 14px rgba(65, 166, 242, 0.18);
+}
+.pv-title .word { color: var(--text); }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .pv-title .word {
+    background: linear-gradient(115deg, var(--text) 35%, var(--accent-strong));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.pv-desc {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-dim);
+  max-inline-size: 78ch;
+}
+
+/* endpoint provenance chips (contract §4) — also reused for allowed-roots */
+.pv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-block-start: 11px;
+}
+.pv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-inline-size: 100%;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-inset);
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* truth badge side — tone comes from a shared modifier (.good/.warn/.bad)
+   or from a .badge nested inside (inferred via :has); default is neutral so
+   the pill never contradicts its own text. */
+.pv-hero-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.pv-shield {
+  --pv-c: var(--text-dim);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-inline-size: 100%;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pv-c);
+  background: color-mix(in srgb, var(--pv-c) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--pv-c) 35%, transparent);
+  border-radius: 999px;
+  padding: 4px 11px;
+}
+.pv-shield.good,
+.pv-shield:has(.badge.good) { --pv-c: var(--green); }
+.pv-shield.warn,
+.pv-shield:has(.badge.warn) { --pv-c: var(--amber); }
+.pv-shield.bad,
+.pv-shield:has(.badge.bad) { --pv-c: var(--red); }
+.pv-shield .d {
+  inline-size: 6px;
+  block-size: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--pv-c);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--pv-c) 85%, transparent);
+}
+/* a .badge nested in the shield keeps its tone color but drops the second
+   pill so the shield stays one honest chip */
+.pv-shield .badge {
+  background: transparent;
+  border-color: transparent;
+  padding: 0;
+  letter-spacing: inherit;
+  font-size: inherit;
+}
+
+/* ------------------------------ Banners ------------------------------ */
+/* In-panel banners (the .banner strip sits edge-to-edge in the shell; inside
+   a panel body it needs its own rounded border). Tone modifiers complete the
+   look even when the shared .banner tone class alone would leave it flat. */
+.pv-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block-start: 10px;
+  padding: 8px 12px;
+  font-size: 12px;
+  border: 1px solid rgba(65, 166, 242, 0.35);
+  border-radius: 8px;
+}
+.pv-page > .pv-banner { margin-block-start: 0; }
+.pv-banner.info {
+  background: rgba(65, 166, 242, 0.10);
+  color: var(--accent-strong);
+  border-color: rgba(65, 166, 242, 0.35);
+}
+.pv-banner.good {
+  background: rgba(62, 207, 142, 0.10);
+  color: var(--green);
+  border-color: rgba(62, 207, 142, 0.35);
+}
+.pv-banner.warn {
+  background: rgba(235, 161, 63, 0.10);
+  color: var(--amber);
+  border-color: rgba(235, 161, 63, 0.4);
+}
+.pv-banner.bad {
+  background: rgba(242, 86, 77, 0.10);
+  color: var(--red);
+  border-color: rgba(242, 86, 77, 0.45);
+}
+
+/* banner close control (always carries aria-label in markup) */
+.pv-dismiss {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: inherit;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  padding: 3px 7px;
+  opacity: 0.75;
+  transition: opacity 0.1s ease, background 0.1s ease;
+}
+.pv-dismiss:hover { opacity: 1; background: rgba(255, 255, 255, 0.08); }
+.pv-dismiss:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* ------------------------------ Forms & toolbars ------------------------------ */
+/* Stacked rows inside a panel body. */
+.pv-list { margin-block-start: 10px; }
+.pv-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-start: 12px;
+}
+.pv-toolbar.end { align-items: flex-end; }
+/* number inputs sit under their <label> text inside toolbar labels */
+.pv-toolbar .input { display: block; margin-block-start: 4px; }
+.pv-field {
+  display: grid;
+  gap: 5px;
+  margin-block-start: 12px;
+}
+.pv-file { inline-size: 100%; }
+.pv-num { inline-size: 96px; }
+.pv-consent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+/* ------------------------------ Sub-section heading ------------------------------ */
+.pv-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block: 16px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.pv-section:first-child { margin-block-start: 0; }
+.pv-section::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
+}
+
+/* ------------------------------ Callouts ------------------------------ */
+/* Callouts: blocking checks (bad) and run result (ok). */
+.pv-callout {
+  margin-block-start: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-inset);
+}
+.pv-callout .head {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pv-callout.bad {
+  background: var(--red-dim);
+  border-color: rgba(242, 86, 77, 0.4);
+}
+.pv-callout.bad .head { color: #ff8f89; }
+.pv-callout.bad ul {
+  margin: 6px 0 0;
+  padding-inline-start: 18px;
+  display: grid;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--text);
+}
+.pv-callout.ok { border-color: rgba(62, 207, 142, 0.35); }
+.pv-callout.ok .head { color: var(--green); }
+
+/* ------------------------------ Training tail ------------------------------ */
+/* Training event tail + result JSON. */
+.pv-log {
+  margin: 0;
+  max-height: 260px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-inset);
+  padding: 10px 12px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: var(--text-dim);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.pv-json {
+  margin: 6px 0 0;
+  max-height: 260px;
+  overflow: auto;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ------------------------------ Checklist & fact rows ------------------------------ */
+/* .pv-checks = the full environment checklist <dl>. Layout tolerates every
+   contracted row shape: direct dt/dd pairs (theme .kv pattern), div.kv-row
+   wrappers (display:contents via theme.css), full-width .pv-fact rows, or
+   plain div rows — see the > div rules below. */
+.pv-checks {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 5px 16px;
+  margin-block-start: 10px;
+  font-size: 12px;
+}
+.pv-checks > div { grid-column: 1 / -1; }
+.pv-checks > div:not(.pv-fact, .kv-row) {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding-block: 3px;
+}
+.pv-checks dt {
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+.pv-checks dd {
+  margin: 0;
+  min-inline-size: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+/* One slot fact row (contract §4): label / value / tone, fixed label column
+   so rows align; value wraps (paths/sha stay readable — page truncates with
+   title=), tone badge gets its own trailing column when it is a sibling. */
+.pv-fact {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: baseline;
+  padding-block: 5px;
+  border-block-end: 1px solid var(--border);
+  font-size: 12px;
+}
+.pv-fact:last-child { border-block-end: none; }
+.pv-fact > :first-child {
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+.pv-fact > dt,
+.pv-fact > :nth-child(2) {
+  margin: 0;
+  min-inline-size: 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+/* ------------------------------ Stepper ------------------------------ */
+/* Run lifecycle: environment → dataset → train. State is .is-done/.is-active/
+   .is-failed/.is-pending on the step; the page carries the status TEXT, the
+   colors only restate it (never color alone). */
+.pv-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-start: 12px;
+}
+.pv-step {
+  --pv-c: var(--text-faint);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-inset);
+  color: var(--text-dim);
+  font-size: 11px;
+}
+.pv-step-dot {
+  inline-size: 7px;
+  block-size: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--pv-c);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--pv-c) 70%, transparent);
+}
+.pv-step-label { font-weight: 600; letter-spacing: 0.02em; }
+.pv-step-meta {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pv-step.is-done {
+  --pv-c: var(--green);
+  color: var(--text);
+  border-color: rgba(62, 207, 142, 0.35);
+  background: rgba(62, 207, 142, 0.07);
+}
+.pv-step.is-active {
+  --pv-c: var(--accent);
+  color: var(--text);
+  border-color: rgba(65, 166, 242, 0.5);
+  background: rgba(65, 166, 242, 0.10);
+}
+.pv-step.is-active .pv-step-dot { animation: blink 1s steps(2) infinite; }
+.pv-step.is-failed {
+  --pv-c: var(--red);
+  color: var(--text);
+  border-color: rgba(242, 86, 77, 0.5);
+  background: rgba(242, 86, 77, 0.10);
+}
+.pv-step.is-pending { opacity: 0.72; }
+
+/* ------------------------------ Meta & timer ------------------------------ */
+.pv-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--text-faint);
+}
+.pv-meta b,
+.pv-meta strong { color: var(--text); font-weight: 600; }
+
+.pv-elapsed {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: var(--accent-strong);
+  background: rgba(65, 166, 242, 0.10);
+  border: 1px solid rgba(65, 166, 242, 0.35);
+  border-radius: 999px;
+  padding: 2px 9px;
+  white-space: nowrap;
+}
+
+/* ------------------------------ Inline validation ------------------------------ */
+/* aria-live="polite" in markup; the sentence itself carries the state, the
+   tone color only restates it (.is-warn amber / .is-bad red). */
+.pv-hint {
+  display: block;
+  inline-size: 100%;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--text-faint);
+}
+.pv-hint.is-warn { color: var(--amber); }
+.pv-hint.is-bad { color: var(--red); }
+
+/* ------------------------------ Dataset browser ------------------------------ */
+.pv-ds {
+  display: grid;
+  gap: 8px;
+  margin-block-start: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-inset);
+}
+.pv-ds-list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  max-height: 240px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+.pv-ds-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  inline-size: 100%;
+  padding: 6px 9px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--bg-panel);
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  text-align: start;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.1s ease, color 0.1s ease, background 0.1s ease;
+}
+.pv-ds-item:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: var(--bg-panel-2);
+}
+.pv-ds-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  color: var(--text);
+}
+.pv-ds-item.is-sel {
+  color: var(--text);
+  border-color: rgba(65, 166, 242, 0.5);
+  background: rgba(65, 166, 242, 0.10);
+}
+/* text marker so selection never reads by color alone */
+.pv-ds-item.is-sel::after {
+  content: "\2713";
+  color: var(--green);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.pv-ds-item > :first-child {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pv-ds-meta {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  color: var(--text-faint);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.pv-ds-empty {
+  font-size: 11.5px;
+  color: var(--text-faint);
+  font-style: italic;
+  border: 1px dashed var(--border-strong);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: var(--bg-panel);
+}
+
+/* ------------------------------ Responsive ------------------------------ */
+@media (max-width: 640px) {
+  .pv-hero { padding: 14px 14px 13px; gap: 10px; }
+  .pv-hero-side { display: none; }
+  .pv-title { font-size: 20px; margin: 6px 0 4px; }
+  .pv-page { gap: 10px; }
+  .pv-toolbar { gap: 8px; }
+  .pv-ds { padding: 8px 10px; }
+  .pv-mi { padding: 8px 10px; }
+  .pv-mi-table { font-size: 10.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-hero,
+  .pv-step-dot,
+  .pv-ds-item,
+  .pv-dismiss {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* --------------------- Model inventory (phases 13/30/31/32) ------------- */
+.pv-mi {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-inset);
+}
+.pv-mi-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+.pv-mi-table th {
+  text-align: start;
+  font-weight: 600;
+  color: var(--text);
+  padding: 5px 8px;
+  border-block-end: 1px solid var(--border);
+  white-space: nowrap;
+}
+.pv-mi-table td {
+  padding: 5px 8px;
+  border-block-end: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  vertical-align: top;
+}
+.pv-mi-table tr:hover td {
+  background: color-mix(in srgb, var(--bg-panel-2) 70%, transparent);
+  color: var(--text);
+}
+.pv-mi-name {
+  max-inline-size: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Plane tag: the LIVE engine plane is green, the Studio workspace plane is
+ * violet, an on-disk bundle is neutral. Only the serving plane may be ACTIVE. */
+.pv-mi-plane {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.pv-mi-plane.serving { color: var(--green); background: color-mix(in srgb, var(--green) 14%, transparent); }
+.pv-mi-plane.studio { color: var(--violet); background: color-mix(in srgb, var(--violet) 14%, transparent); }
+.pv-mi-plane.bundle { color: var(--text-dim); background: color-mix(in srgb, var(--text-dim) 12%, transparent); }
+.pv-mi-active { color: var(--green); font-weight: 700; }
+
+/* =====================================================================
+ * PostgreSQL health badge (wave §C1/§C2, brief §26) — ADDITIVE classes.
+ * Renders only when the database is in a known bad state or its health
+ * state is honestly UNKNOWN. Healthy renders nothing (no markup at all),
+ * so the page is unchanged when PostgreSQL is well.
+ *
+ * Built on the feature's .pv-banner base (shared tone vocabulary) plus the
+ * .pv-dbh-* family below; theme tokens only.
+ * ===================================================================== */
+
+.pv-banner.pv-dbh-bad,
+.pv-banner.pv-dbh-warn {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 8px;
+}
+.pv-banner.pv-dbh-warn {
+  background: rgba(235, 161, 63, 0.10);
+  color: var(--amber);
+  border-color: rgba(235, 161, 63, 0.4);
+}
+
+.pv-dbh-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.pv-dbh-glyph {
+  inline-size: 18px;
+  block-size: 18px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--red);
+  background: color-mix(in srgb, var(--red) 12%, transparent);
+}
+.pv-dbh-warn .pv-dbh-glyph {
+  color: var(--amber);
+  background: color-mix(in srgb, var(--amber) 12%, transparent);
+}
+.pv-dbh-title {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+.pv-dbh-tag {
+  margin-inline-start: auto;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid currentColor;
+  opacity: 0.7;
+}
+
+.pv-dbh-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+.pv-dbh-fact {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12px;
+}
+.pv-dbh-fact-k {
+  text-transform: uppercase;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+}
+.pv-dbh-fact-v {
+  color: var(--text);
+}
+
+.pv-dbh-detail,
+.pv-dbh-remedy {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.pv-dbh-detail {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pv-dbh-detail-k {
+  text-transform: uppercase;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+}
+.pv-dbh-detail-v {
+  color: var(--text-dim);
+  word-break: break-word;
+}
+.pv-dbh-remedy {
+  color: var(--text);
+}
+
+.pv-dbh-hints {
+  margin: 0;
+  padding-inline-start: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.pv-dbh-hint {
+  font-size: 11px;
+  color: var(--text-dim);
+  line-height: 1.45;
+}
+
+.pv-dbh-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.pv-dbh-note {
+  color: var(--text-faint);
+}
+
+/* ---------------------------------- platform verification panel ---------- */
+.pv-platform-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 10px 0 4px;
+}
+.pv-platform-row .badge .state-label { font-weight: 600; }
+.pv-platform-code {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 8px 16px;
+  margin-top: 6px;
+  display: inline-block;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  background: var(--bg-inset);
+  color: var(--text);
+}

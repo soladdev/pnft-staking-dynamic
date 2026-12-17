@@ -1,0 +1,169 @@
+execution:
+  symbol: "XAUUSD"
+  mode: "PAPER"
+  timeframe: "M1"
+  magic_number: 999101
+  max_slippage_points: 30
+  # OPERATOR RULING (2026-09-09): XAUUSD ONLY until multi-symbol approved.
+  # Policy refuses candidates for any symbol outside this whitelist
+  # (reason SYMBOL_NOT_ENABLED). Add "EURUSD" here when approved.
+  enabled_symbols:
+    - "XAUUSD"
+
+# BUG-266 (audit K2): PAPER market-data substrate. SYNTHETIC (default) is the
+# deterministic AR(1) simulation; REPLAY serves the REAL recorded chronology
+# (dataset cache id preferred, data/raw M1 export as fallback) so paper
+# experience carries real-market statistics. BOOT-TIME ONLY - a data-substrate
+# change crosses the BUG-232 invalidation contract, so restart to apply.
+paper_data:
+  mode: "SYNTHETIC"
+  dataset_id: ""
+  allow_raw_fallback: true
+  raw_bars_path: "data/raw/XAUUSD_M1.csv"
+
+risk:
+  max_account_drawdown_pct: 2.0
+  risk_per_trade_pct: 0.5
+  max_concurrent_positions: 1
+  max_spread_points: 60
+  enforce_stop_loss: true
+  max_margin_usage_pct: 10.0
+  max_allowed_lots: 2.0
+
+mt5:
+  timeout_ms: 5000
+  retries: 3
+  portable_mode: false
+  # IMPL-F (MT5-PARITY-FORENSICS): read-only MCP transport section.
+  # ABSENT before this wave; disabled by default so an operator who does not
+  # run the local MetaTrader 5 MCP bridge keeps byte-identical behavior.
+  # Enabling this does not switch the engine's transport on its own — it is
+  # consumed only by callers that explicitly build MCPMT5Adapter.
+  mcp:
+    enabled: false
+    # Empty -> resolve the endpoint from NSE_MT5_MCP_URL (env or repo .env),
+    # which the adapter documents as the credential contract. NEVER put the
+    # API key in this file; it lives in the environment / .env only.
+    url: ""
+    # Hard contract: the MCP adapter is READ-ONLY and refuses every trade_*
+    # tool without ever issuing the call. This flag documents that intent in
+    # the schema; the enforcement itself is in the adapter (FORBIDDEN_TOOLS).
+    read_only: true
+    timeout_s: 60.0
+
+model:
+  confidence_threshold: 0.35
+  feature_schema_version: "v1.0"
+  model_artifact_path: "artifacts/models/scalp/XAUUSD/70d_liquidity/model.pt"
+  # TASK-01-60D-LIQUIDITY: explicit switch. false -> existing 50D behavior;
+  # true -> 60D liquidity feature layer for candidate pipelines.
+  liquidity_features_enabled: true
+
+algo:
+  regime_state_max_age_sec: 300.0
+  atr_sl_buffer_multiplier: 1.5
+  min_risk_reward_ratio: 1.8
+  ai_zone_confidence_threshold: 0.60
+  fvg_mitigation_sensitivity: 0.5
+  order_block_lookback_bars: 30
+  # TASK-AUDREV-C3 spread gates (audit rev2):
+  #  - max_spread_pct_of_tp: skip entries when live spread exceeds this
+  #    fraction of the candidate TP distance (0.15 == spread may eat at most
+  #    15% of the reward leg).
+  #  - spread_session_percentile / spread_session_gate_enabled: skip entries
+  #    when live spread exceeds the Nth percentile of the current session's
+  #    paper-fill spread distribution (audit_paper_executions).
+  max_spread_pct_of_tp: 0.15
+  spread_session_percentile: 70.0
+  spread_session_gate_enabled: true
+  # TASK-EXIT-SEPARATION (A8): exit-policy switches (this block only).
+  # Defaults mirror the code constants; no threshold tuning.
+  giveback_arm_r: 0.50
+  trail_atr_multiplier: 1.15
+  # AI direction-flip exit (close + fast reversal): SUSPENDED by default.
+  ai_flip_exit_enabled: false
+
+candle_intel:
+  # MARKET-CONTEXT P0 Phase 3 (2026-09-07): disabled — the engine computes
+  # entry/hold/fast-exit verdicts but nothing consumes them (no policy/
+  # execution/feature/UI read; evidence in docs/agent_handoffs/
+  # 2026-09-07_candle_intel_connect_or_disable_decision.md). Runtime cost
+  # removed; historical candle_intel.db preserved; flip to true to re-enable.
+  enabled: false
+  entry_min_confidence: 0.62
+  strong_body_ratio: 0.60
+  weak_close_blocks_entry: true
+  db_path: "artifacts/candle_intel.db"
+
+news:
+  enabled: true
+  db_path: "artifacts/news.db"
+  worker_interval_sec: 60
+  polling:
+    fast_interval_sec: 300
+    medium_interval_sec: 900
+    slow_interval_sec: 3600
+  analysis:
+    mode: "HYBRID"
+    provider: ""
+    api_base_url: ""
+    model: ""
+    max_api_per_cycle: 5
+    api_importance_floor: 0.55
+    request_timeout_sec: 20.0
+    enabled: true
+
+# TASK-12: periodic forensic Telegram report (bounded, dedup, config-driven).
+# enabled=false by default — operators opt in. interval_sec = min time between
+# reports; aggregation_window_sec = per-check cooldown (identical alerts
+# aggregate, never spam).
+# TASK-22: runtime DATABASE HYGIENE engine (continuous, config-driven).
+# enabled: master switch for the background cycle. interval_minutes: light
+# cycle cadence (default 30). deep_maintenance_interval_hours: heavier cycle
+# (index health + WAL/VACUUM-in-maint-window + full audit). Cleanup NEVER
+# blocks trading: cycles run async, small batches, bounded budgets. SAFE_CLEAN
+# deletes only when apply_deletes=true AND execution.mode != LIVE.
+database_hygiene:
+  enabled: true
+  interval_minutes: 30
+  deep_maintenance_interval_hours: 6
+  aggressive_cleanup: false
+  dry_run: true
+  apply_deletes: false
+  batch_size: 200
+  telegram_report: true
+  telegram_min_interval_sec: 3600
+  retention:
+    telemetry_days: 7
+    cache_hours: 24
+    failed_jobs_days: 14
+    audit_days: 0
+
+# STORAGE POLICY (2026-09-09 disk-hygiene pass): one owner for removable
+# disk state — severity log trees, updater cache, crash leftovers, old
+# full-app backups, diagnostics zips, stale *.tmp/*.part residue.
+# ALLOWLIST-based: trading/research databases, models, config, hygiene
+# archives and quarantine are NEVER touched (test-pinned contract).
+# quota_mb is ALERT-ONLY (surfaced in status/Telegram); cleanup never
+# deletes protected data to "make room".
+storage:
+  enabled: true
+  startup_sweep: true
+  compress_after_days: 2        # gzip severity logs older than 2 days
+  max_total_mb_per_severity: 500  # oldest-first byte cap per severity dir
+  max_total_logs_mb: 2000         # cap over the whole logs/ tree
+  quota_mb: 5000                  # soft alert threshold for managed roots
+  keep_update_packages: 2         # updater cache: newest N verified packages
+  keep_previous_backups: 1        # .previous-* full-app backups for rollback
+  diagnostics_keep: 10
+  residue_min_age_sec: 3600       # *.tmp/*.part younger than 1h: untouched
+
+forensic_report:
+  enabled: false
+  interval_sec: 21600
+  minimum_severity: "WARNING"
+  aggregation_window_sec: 3600
+  experience_gap:
+    gap_rate_warning: 0.20
+    gap_rate_degraded: 0.50
+    recoverable_min: 5
