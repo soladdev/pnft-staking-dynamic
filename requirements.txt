@@ -19,7 +19,7 @@ numpy==2.5.5 ; python_full_version >= '3.12'
 pillow==13.0.0
 playwright==1.65.3
 polars==2.2.0
-psycopg-pool==3.3.3
+psycopg-pool==3.3.4
 psycopg==3.3.9
 pyarrow==26.0.1
 pydantic-settings==2.16.4
