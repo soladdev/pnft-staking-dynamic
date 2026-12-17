@@ -41,7 +41,7 @@ dev = [
     "pytest-cov>=4.1.0",
     "pytest-xdist>=3.5.0",
 
-    "ruff==0.17.6",
+    "ruff==0.17.7",
     "mypy>=1.8.0",
     "types-pyyaml>=6.0.12",
     "types-requests>=2.31.0",

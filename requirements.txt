@@ -29,11 +29,11 @@ pyinstaller==6.22.3
 pynacl==1.6.2
 pytest-asyncio==1.5.0
 pytest-cov==7.1.0
-pytest-xdist==3.8.0
+pytest-xdist==3.9.0
 pytest==9.2.0
 pyyaml==6.0.4
 rich==15.0.0
-ruff==0.17.6
+ruff==0.17.7
 structlog==26.1.0
 torch==2.15.0
 typer==0.29.3
