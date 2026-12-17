@@ -20,7 +20,7 @@ pillow==13.0.0
 playwright==1.65.3
 polars==2.2.0
 psycopg-pool==3.3.3
-psycopg==3.3.9
+psycopg==3.3.10
 pyarrow==26.0.1
 pydantic-settings==2.16.4
 pydantic==2.14.4
