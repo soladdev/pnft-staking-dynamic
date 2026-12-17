@@ -122,7 +122,7 @@ def _release_dict(
     return {
         "tag_name": tag,
         "prerelease": prerelease,
-        "html_url": f"https://github.com/Opselon/NexusTradingForexBot/releases/tag/{tag}",
+        "html_url": f"https://github.com/soladdev/pnft-staking-dynamic/releases/tag/{tag}",
         "assets": [
             {
                 "name": asset_name,
@@ -703,7 +703,7 @@ def test_up36_release_identity_locked(monkeypatch) -> None:
             "id": 4242,
             "target_commitish": "deadbeef1234",
             "published_at": "2026-01-02T03:04:05Z",
-            "upload_url": "https://api.github.com/repos/Opselon/NexusTradingForexBot/releases/4242/assets{?name,label}",
+            "upload_url": "https://api.github.com/repos/soladdev/pnft-staking-dynamic/releases/4242/assets{?name,label}",
         }
     )
     plan = upd.UpdatePlanBuilder(installed_version="9.0.0").build(

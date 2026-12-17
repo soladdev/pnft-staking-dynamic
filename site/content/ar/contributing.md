@@ -11,7 +11,7 @@ source-revision: en:contributing@2026-09-02
 ## التهيئة
 
 ```bash
-git clone https://github.com/Opselon/NexusTradingForexBot.git
+git clone https://github.com/soladdev/pnft-staking-dynamic.git NexusTradingForexBot
 cd NexusTradingForexBot
 python -m venv .venv && .\.venv\Scripts\Activate.ps1
 pip install -e .[dev]
@@ -20,7 +20,7 @@ pytest tests/unit -q
 
 ## انضباط التغيير
 
-- **اقرأ الذاكرة الهندسية أولاً**: [`agents/skill.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/skill.md) (خريطة البنية)، [`agents/runtime_invariants.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/runtime_invariants.md)، [`agents/bugs.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/bugs.md).
+- **اقرأ الذاكرة الهندسية أولاً**: [`agents/skill.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/skill.md) (خريطة البنية)، [`agents/runtime_invariants.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/runtime_invariants.md)، [`agents/bugs.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/bugs.md).
 - **اطلب قبل أن تبرمج** — أضف صفًا إلى `agents/taskboard.md`.
 - **إعادة الاستخدام > التوسيع > إعادة الهيكلة > الإنشاء**؛ ملفات المسار الساخن مقفلة بالاتفاق.
 - **الكوميتات**: `<الاسم>: <ملخص>` مع متن منظم؛ خطوة متماسكة واحدة لكل كوميت.

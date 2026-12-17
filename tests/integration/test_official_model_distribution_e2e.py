@@ -155,7 +155,7 @@ def test_official_model_publish_download_install_ready(
     published = {
         entry["url"]: (output / name).read_bytes() for name, entry in manifest["files"].items()
     }
-    stable = "https://github.com/Opselon/NexusTradingForexBot/releases/download/official-model-stable/manifest.json"
+    stable = "https://github.com/soladdev/pnft-staking-dynamic/releases/download/official-model-stable/manifest.json"
     published[stable] = manifest_bytes
     requested = []
 

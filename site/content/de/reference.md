@@ -47,5 +47,5 @@ Es wird keine Behauptung aufgestellt — genau das ist der Punkt. Beurteilen Sie
 | Provenienz | Identitätskette eines Artefakts; `NOT_RECORDED` wenn ehrlich unbekannt |
 | INV-NNN / BUG-NNN / CHG-NNNN | Invarianten / forensisches Bug-Ledger / Change-Registry |
 
-Vollständiges Glossar: [glossary.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/reference/glossary.md)
-· FAQ: [faq.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/reference/faq.md).
+Vollständiges Glossar: [glossary.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/reference/glossary.md)
+· FAQ: [faq.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/reference/faq.md).

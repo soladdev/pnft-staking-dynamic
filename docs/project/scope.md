@@ -41,5 +41,5 @@ lang: en
 ## Where boundaries are documented
 
 Subsystem-level ownership and locked paths live in
-[`agents/locks.yaml`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/locks.yaml)
+[`agents/locks.yaml`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/locks.yaml)
 and the [contribution guide](../contributing/contribution-guide.md).

@@ -17,6 +17,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+import site_config as cfg
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SITE = REPO_ROOT / "site" / "_site"
 if "--site" in sys.argv:
@@ -75,7 +77,7 @@ def main() -> int:
         sm_text = sm.read_text(encoding="utf-8")
         locs = re.findall(r"<loc>([^<]+)</loc>", sm_text)
         for loc in locs:
-            repo_seg = "/NexusTradingForexBot/"
+            repo_seg = f"/{cfg.REPO}/"
             tail = loc.split(repo_seg, 1)[1] if repo_seg in loc else loc.split(".github.io/", 1)[-1]
             probe = SITE / tail
             if not (probe.exists() or (probe / "index.html").exists()):

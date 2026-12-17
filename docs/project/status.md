@@ -54,4 +54,4 @@ lang: en
   release exists.
 
 The full forensic bug ledger (BUG-001…, root causes, evidence, regression
-guards) is public: [`agents/bugs.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/bugs.md).
+guards) is public: [`agents/bugs.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/bugs.md).

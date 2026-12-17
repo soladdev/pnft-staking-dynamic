@@ -23,7 +23,7 @@ from nexus_scalp.pr_evidence.models import (
 )
 from nexus_scalp.pr_evidence.reporter import Reporter, ReportResult
 
-_REPO = "Opselon/NexusTradingForexBot"
+_REPO = "soladdev/pnft-staking-dynamic"
 _PR = 999
 _SHA = "a" * 40
 

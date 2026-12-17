@@ -8,7 +8,7 @@ for a self-hosted runner that is offline, busy, disabled or unconfigured.
 
 Design decisions (validated against the real repository):
 
-* The repository is owned by a USER account (``Opselon``), not an
+* The repository is owned by a USER account (``soladdev``), not an
   organization, so organization-level runner endpoints do not exist. The
   preflight queries ``GET /repos/{owner}/{repo}/actions/runners``, which
   requires the repository **Administration: read** permission for a GitHub
@@ -252,7 +252,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--platform", required=True, choices=("linux", "windows", "macos"))
     ap.add_argument(
-        "--repository", default=os.environ.get("GITHUB_REPOSITORY", "Opselon/NexusTradingForexBot")
+        "--repository", default=os.environ.get("GITHUB_REPOSITORY", "soladdev/pnft-staking-dynamic")
     )
     ap.add_argument("--labels", required=True, help="comma-separated self-hosted label set")
     ap.add_argument(

@@ -58,5 +58,5 @@ including the negative results.
 | Provenance | identity chain of an artifact; `NOT_RECORDED` when honestly unknown |
 | INV-NNN / BUG-NNN / CHG-NNNN | runtime invariants / forensic bug ledger / change registry |
 
-Full glossary: [glossary.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/reference/glossary.md)
-· FAQ: [faq.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/reference/faq.md).
+Full glossary: [glossary.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/reference/glossary.md)
+· FAQ: [faq.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/reference/faq.md).

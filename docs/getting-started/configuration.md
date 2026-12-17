@@ -49,4 +49,4 @@ Invalid config or a failing pre-flight doctor check blocks engine start.
 ## Docker
 
 `docker-compose.yml` + `.env.example` define the container env contract (safe
-defaults, no secrets). See [`docs/docker.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/docker.md).
+defaults, no secrets). See [`docs/docker.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/docker.md).

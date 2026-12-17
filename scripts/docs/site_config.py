@@ -22,8 +22,8 @@ SITE_TAGLINE = {
     "ar": "منصة تداول كمي قائمة على البحث",
     "de": "Forschungsgetriebene quantitative Handelsplattform",
 }
-OWNER = "Opselon"
-REPO = "NexusTradingForexBot"
+OWNER = "soladdev"
+REPO = "pnft-staking-dynamic"
 REPO_URL = f"https://github.com/{OWNER}/{REPO}"
 PAGES_URL = f"https://{OWNER.lower()}.github.io/{REPO}"  # Pages hosts are lowercase
 SOURCE_LANG = "en"

@@ -42,7 +42,7 @@ source-revision: en:start@2026-09-02
 ## اجرا در ۶۰ ثانیه
 
 ```bash
-git clone https://github.com/Opselon/NexusTradingForexBot.git
+git clone https://github.com/soladdev/pnft-staking-dynamic.git NexusTradingForexBot
 cd NexusTradingForexBot
 python -m venv .venv && source .venv/bin/activate   # ویندوز: .\.venv\Scripts\Activate.ps1
 pip install -e .[dev]
@@ -50,4 +50,4 @@ nexus doctor          # عیب‌یابی فقط‌خواندنی
 nexus start           # حالت PAPER (پیش‌فرض امن) → http://127.0.0.1:8080
 ```
 
-کاربران عادی می‌توانند نسخه بسته‌بندی‌شده ویندوز را (بدون نیاز به پایتون) از GitHub Releases دانلود کنند یا از نصب‌کننده PowerShell استفاده کنند. راهنمای کامل: [نصب](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/getting-started/installation.md).
+کاربران عادی می‌توانند نسخه بسته‌بندی‌شده ویندوز را (بدون نیاز به پایتون) از GitHub Releases دانلود کنند یا از نصب‌کننده PowerShell استفاده کنند. راهنمای کامل: [نصب](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/getting-started/installation.md).

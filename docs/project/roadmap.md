@@ -50,7 +50,7 @@ lang: en
 ## Governance
 
 New roadmap items enter through the taskboard
-([`agents/taskboard.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/taskboard.md))
+([`agents/taskboard.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/taskboard.md))
 with a TASK-ID, an owner and completion criteria. Items without a completion
 gate do not ship — that rule has produced the OOS rejections you can read about
 in [Project Status](status.md).

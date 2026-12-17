@@ -12,14 +12,14 @@ Three supported paths. Pick one — they do not mix.
 
 Download `NexusScalpEngine-<version>-win-x64-setup.exe` (or the portable ZIP
 `NexusScalpEngine-<version>-win-x64.zip`) from
-[GitHub Releases](https://github.com/Opselon/NexusTradingForexBot/releases).
+[GitHub Releases](https://github.com/soladdev/pnft-staking-dynamic/releases).
 The installer bundles the full Python runtime (PyInstaller) — you never touch
 Python, pip or PyTorch.
 
 ### One command (recommended)
 
 ```powershell
-iex (irm https://raw.githubusercontent.com/Opselon/NexusTradingForexBot/main/installer/install-release.ps1)
+iex (irm https://raw.githubusercontent.com/soladdev/pnft-staking-dynamic/main/installer/install-release.ps1)
 ```
 
 That downloads the release installer, verifies the payload against its
@@ -31,17 +31,17 @@ variants:
 ```powershell
 # pin an exact release (skips the GitHub API lookup entirely - use this on
 # rate-limited or locked-down networks)
-iex (irm https://raw.githubusercontent.com/Opselon/NexusTradingForexBot/main/installer/install-release.ps1) -Version 9.1.0
+iex (irm https://raw.githubusercontent.com/soladdev/pnft-staking-dynamic/main/installer/install-release.ps1) -Version 9.1.0
 
 # portable ZIP instead of the setup.exe
-iex (irm https://raw.githubusercontent.com/Opselon/NexusTradingForexBot/main/installer/install-release.ps1) -Portable
+iex (irm https://raw.githubusercontent.com/soladdev/pnft-staking-dynamic/main/installer/install-release.ps1) -Portable
 
 # see exactly what would happen: no download, no install, no mutation
-iex (irm https://raw.githubusercontent.com/Opselon/NexusTradingForexBot/main/installer/install-release.ps1) -DryRun
+iex (irm https://raw.githubusercontent.com/soladdev/pnft-staking-dynamic/main/installer/install-release.ps1) -DryRun
 ```
 
 Full parameter and exit-code reference:
-[`docs/INSTALL_WINDOWS.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/INSTALL_WINDOWS.md).
+[`docs/INSTALL_WINDOWS.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/INSTALL_WINDOWS.md).
 
 ### Manually
 
@@ -55,7 +55,7 @@ Full parameter and exit-code reference:
 > [!NOTE]
 > Release pipeline: `.github/workflows/release.yml` builds packaged Windows x64
 > binaries with SHA-256 digests, release manifests and SBOMs.
-> Details: [`docs/RELEASE.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/RELEASE.md).
+> Details: [`docs/RELEASE.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/RELEASE.md).
 
 ## Path 2 — PowerShell bootstrap installer (no Python, no Git, no admin)
 
@@ -64,7 +64,7 @@ engine source from GitHub, a managed venv, dependencies, the `nexus` command on
 PATH) with safe-update, repair, recovery and a machine-readable stage protocol:
 
 ```powershell
-iex (irm https://raw.githubusercontent.com/Opselon/NexusTradingForexBot/main/installer/install.ps1)
+iex (irm https://raw.githubusercontent.com/soladdev/pnft-staking-dynamic/main/installer/install.ps1)
 ```
 
 The installer enforces download→install integrity at every step: artifacts are
@@ -73,7 +73,7 @@ downloads are never installed, verification failures BLOCK the install with a
 precise reason, and every download's digest + outcome is recorded in
 `state\install.json`. The full truth table (AVAILABLE / DEGRADED / BLOCKED)
 is documented in
-[`docs/INSTALL_INTEGRITY.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/INSTALL_INTEGRITY.md).
+[`docs/INSTALL_INTEGRITY.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/INSTALL_INTEGRITY.md).
 
 ```powershell
 .\install.ps1 -DryRun      # show the plan as JSON, mutate nothing
@@ -85,14 +85,14 @@ is documented in
 Installs under `%LOCALAPPDATA%\Nexus` (override with `-NexusHome`); user config
 in `%LOCALAPPDATA%\Nexus\config` always survives reinstall/updates.
 Full parameter reference:
-[`docs/INSTALL_WINDOWS.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/INSTALL_WINDOWS.md)
+[`docs/INSTALL_WINDOWS.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/INSTALL_WINDOWS.md)
 · architecture:
-[`docs/INSTALLER_ARCHITECTURE.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/INSTALLER_ARCHITECTURE.md).
+[`docs/INSTALLER_ARCHITECTURE.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/INSTALLER_ARCHITECTURE.md).
 
 ## Path 3 — Developers: from source
 
 ```bash
-git clone https://github.com/Opselon/NexusTradingForexBot.git
+git clone https://github.com/soladdev/pnft-staking-dynamic.git NexusTradingForexBot
 cd NexusTradingForexBot
 python -m venv .venv
 # Windows PowerShell:

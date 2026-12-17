@@ -42,7 +42,7 @@ NSE به صورت **شش‌ضلعی (Ports-and-Adapters) و رویدادمحور
 - **INV-011** — حقیقت بروکر هنگام تطبیق مواضع می‌چربد.
 - بسته‌های مدل در هر اتصال از **گیت بارگذاری ۱۰-گانه** عبور می‌کنند؛ ناهمخوانی بُعد/هش پرسر و با کد تشخیصی بلاک می‌شود، هرگز بی‌صدا نیست.
 
-عمق بیشتر: [overview.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/architecture/overview.md)
-· [data-flow.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/architecture/data-flow.md)
-· [model-pipeline.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/architecture/model-pipeline.md)
-· نقشه مرجع داخلی: [`agents/skill.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/skill.md).
+عمق بیشتر: [overview.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/architecture/overview.md)
+· [data-flow.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/architecture/data-flow.md)
+· [model-pipeline.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/architecture/model-pipeline.md)
+· نقشه مرجع داخلی: [`agents/skill.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/skill.md).

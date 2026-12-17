@@ -29,6 +29,6 @@ regression coverage; *experimental* means explicitly off the live path.
 | 70D series · news gate · temporal · MSLIE | 🟡 Experimental / 🔵 Research |
 | Multi-broker | 📌 Planned |
 
-Full matrix: [capabilities.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/project/capabilities.md)
-· known limitations: [status.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/project/status.md)
-· public forensic bug ledger: [`agents/bugs.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/bugs.md).
+Full matrix: [capabilities.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/project/capabilities.md)
+· known limitations: [status.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/project/status.md)
+· public forensic bug ledger: [`agents/bugs.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/bugs.md).

@@ -73,7 +73,7 @@ CANONICAL_PAYLOAD: dict[str, Any] = {
     "request_id": "req-1",
     "github_login": "octocat",
     "installation_id": "install-1",
-    "repository": "Opselon/NexusTradingForexBot",
+    "repository": "soladdev/pnft-staking-dynamic",
     "verification_state": "VerifiedStarred",
     "entitlement_state": "VerifiedStarred",
     "entitlement": {

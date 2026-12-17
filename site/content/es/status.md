@@ -29,6 +29,6 @@ Las etiquetas de estado se **gradúan por evidencia**: *certificado* requiere ac
 | Serie 70D · puerta de noticias · temporal · MSLIE | 🟡 Experimental / 🔵 Investigación |
 | Multi-bróker | 📌 Planificado |
 
-Matriz completa: [capabilities.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/project/capabilities.md)
-· limitaciones conocidas: [status.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/project/status.md)
-· registro forense de bugs: [`agents/bugs.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/bugs.md).
+Matriz completa: [capabilities.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/project/capabilities.md)
+· limitaciones conocidas: [status.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/project/status.md)
+· registro forense de bugs: [`agents/bugs.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/bugs.md).

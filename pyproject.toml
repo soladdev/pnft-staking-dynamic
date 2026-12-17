@@ -7,7 +7,10 @@ name = "nexus-scalp-engine"
 version = "9.0.24"
 description = "Production-grade, high-frequency, multi-timeframe scalp trading engine using PyTorch and MetaTrader 5"
 authors = [
-    { name = "Nexus Quantitative Engineering Team", email = "quant@nexus-trading.internal" }
+    { name = "Nexus Quantitative Engineering Team" }
+]
+maintainers = [
+    { name = "soladdev" }
 ]
 license = { text = "Proprietary" }
 readme = "README.md"
@@ -33,6 +36,10 @@ dependencies = [
     "Pygments>=2.20.0",
     "PyNaCl>=1.5.0,<2.0.0",
 ]
+
+[project.urls]
+Repository = "https://github.com/soladdev/pnft-staking-dynamic"
+Issues = "https://github.com/soladdev/pnft-staking-dynamic/issues"
 
 [project.optional-dependencies]
 dev = [

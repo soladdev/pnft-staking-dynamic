@@ -10,7 +10,7 @@ source-revision: en:getting-started/quickstart@9.0.6
 
 ```bash
 # 1. Instalar (desarrolladores, desde el código)
-git clone https://github.com/Opselon/NexusTradingForexBot.git
+git clone https://github.com/soladdev/pnft-staking-dynamic.git NexusTradingForexBot
 cd NexusTradingForexBot
 python -m venv .venv && .\.venv\Scripts\Activate.ps1   # Linux: source .venv/bin/activate
 pip install -e .[dev]

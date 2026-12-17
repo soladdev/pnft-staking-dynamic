@@ -13,8 +13,8 @@ TARGET VALUES:
     FileDescription  = NexusTraderBot
     InternalName     = NexusTraderBot
     OriginalFilename = NexusScalpEngine.exe
-    CompanyName      = Opselon
-    LegalCopyright   = Copyright (C) Opselon. All rights reserved.
+    CompanyName      = soladdev
+    LegalCopyright   = Copyright (C) Opselon. Maintained by soladdev.
 
 BUILD-TIME ONLY: writes ``installer/version_info.txt`` in PyInstaller's
 native VSVersionInfo format, consumed by ``scripts/build/build_release.ps1``
@@ -67,11 +67,11 @@ VSVersionInfo(
         StringTable(
           '040904B0',
           [
-            StringStruct('CompanyName', 'Opselon'),
+            StringStruct('CompanyName', 'soladdev'),
             StringStruct('FileDescription', 'NexusTraderBot'),
             StringStruct('FileVersion', '{ver_str}'),
             StringStruct('InternalName', 'NexusTraderBot'),
-            StringStruct('LegalCopyright', 'Copyright (C) Opselon. All rights reserved.'),
+            StringStruct('LegalCopyright', 'Copyright (C) Opselon. Maintained by soladdev.'),
             StringStruct('OriginalFilename', '{original_filename}'),
             StringStruct('ProductName', 'NexusTraderBot'),
             StringStruct('ProductVersion', '{ver_str}')

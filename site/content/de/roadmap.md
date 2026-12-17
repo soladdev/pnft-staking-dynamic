@@ -35,5 +35,5 @@ Temporaler Liquiditäts-Promotionskandidat (`scalp_v4_temporal_candidate`) · MS
 Broker-Abstraktion jenseits von MT5 (`IMT5Port`-Naht) · optionales PostgreSQL-Profil · selektive Open-Core-Auslagerung.
 
 Vollständige Roadmap mit Abschlusskriterien:
-[roadmap.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/project/roadmap.md).
+[roadmap.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/project/roadmap.md).
 Neue Punkte kommen über das Taskboard mit Owner und Abschlusskriterium.

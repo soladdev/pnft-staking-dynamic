@@ -8,10 +8,10 @@ created with `--latest=false`.
 
 ## 1. Where do I add files (candidate draft release)?
 
-Create a **draft GitHub release** on `Opselon/NexusTradingForexBot` with the
+Create a **draft GitHub release** on `soladdev/pnft-staking-dynamic` with the
 exact tag `model-candidate-<version>` (e.g. `model-candidate-1.2.3`):
 
-> https://github.com/Opselon/NexusTradingForexBot/releases/new
+> https://github.com/soladdev/pnft-staking-dynamic/releases/new
 >  - "Choose a tag": type `model-candidate-1.2.3` + "Create new tag"
 >  - Target branch: `main`
 >  - Title: anything (e.g. `Official model candidate 1.2.3`)

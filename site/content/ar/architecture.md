@@ -42,7 +42,7 @@ NSE بنيته **سداسية (Ports-and-Adapters) ومدفوعة بالأحدا
 - **INV-011** — حقيقة الوسيط تتفوق عند مطابقة المراكز.
 - حزم النماذج تمر بـ**بوابة التحميل ذات 10 بوابات** عند كل ربط؛ عدم تطابق البُعد/البصمة يحجب بصوت عالٍ مع رمز تشخيصي، ولا صامت أبدًا.
 
-للتعمق: [overview.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/architecture/overview.md)
-· [data-flow.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/architecture/data-flow.md)
-· [model-pipeline.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/architecture/model-pipeline.md)
-· الخريطة الداخلية المرجعية: [`agents/skill.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/skill.md).
+للتعمق: [overview.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/architecture/overview.md)
+· [data-flow.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/architecture/data-flow.md)
+· [model-pipeline.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/architecture/model-pipeline.md)
+· الخريطة الداخلية المرجعية: [`agents/skill.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/skill.md).

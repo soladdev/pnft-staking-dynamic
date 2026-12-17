@@ -29,6 +29,6 @@ Status-Labels werden **evidenzbasiert graduiert**: *zertifiziert* erfordert form
 | 70D-Serie · News-Gate · Temporal · MSLIE | 🟡 Experimentell / 🔵 Forschung |
 | Multi-Broker | 📌 Geplant |
 
-Vollständige Matrix: [capabilities.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/project/capabilities.md)
-· bekannte Einschränkungen: [status.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/project/status.md)
-· forensisches Bug-Ledger: [`agents/bugs.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/bugs.md).
+Vollständige Matrix: [capabilities.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/project/capabilities.md)
+· bekannte Einschränkungen: [status.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/project/status.md)
+· forensisches Bug-Ledger: [`agents/bugs.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/bugs.md).

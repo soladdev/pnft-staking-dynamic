@@ -42,7 +42,7 @@ Marktdaten (MT5 / ZMQ / paper)
 - **INV-011** — Broker-Wahrheit gewinnt beim Abgleich von Positionen.
 - Modellpakete passieren bei jedem Attach das **10-Gate-Load-Gate**; Dim/Hash-Abweichung blockiert laut mit Diagnosecode — niemals still.
 
-Vertiefung: [overview.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/architecture/overview.md)
-· [data-flow.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/architecture/data-flow.md)
-· [model-pipeline.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/architecture/model-pipeline.md)
-· interne autoritative Karte: [`agents/skill.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/skill.md).
+Vertiefung: [overview.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/architecture/overview.md)
+· [data-flow.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/architecture/data-flow.md)
+· [model-pipeline.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/architecture/model-pipeline.md)
+· interne autoritative Karte: [`agents/skill.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/skill.md).

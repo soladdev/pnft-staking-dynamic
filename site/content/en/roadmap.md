@@ -38,5 +38,5 @@ Broker abstraction beyond MT5 (`IMT5Port` seam) Â· optional PostgreSQL profile Â
 selective open-core extraction.
 
 Full roadmap with completion criteria:
-[roadmap.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/project/roadmap.md).
+[roadmap.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/project/roadmap.md).
 New items enter through the taskboard with an owner and a completion gate.

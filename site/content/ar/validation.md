@@ -28,6 +28,6 @@ macro-F1 ≥ 0.34 · الدقة المتوازنة ≥ 0.34 · ECE ≤ 0.15 · �
 
 مرشح السيولة 70D — أكثر سلاسل البحث هندسةً في المستودع — رُفض بواسطة هذه السلسلة نفسها (OOS NOT_ELIGIBLE) بعد أن جاءت نتائج Walk-Forward ومعايير الظل سلبية على بيانات حقيقية. بقي العقد الحي على 50D. البوابة التي لا ترفض شيئًا مجرد زينة؛ هذه لديها رفض علني في سجلها.
 
-للتعمق: [out-of-sample.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/out-of-sample.md)
-· [validation.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/validation.md)
-· [reproducibility.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/reproducibility.md).
+للتعمق: [out-of-sample.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/out-of-sample.md)
+· [validation.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/validation.md)
+· [reproducibility.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/reproducibility.md).

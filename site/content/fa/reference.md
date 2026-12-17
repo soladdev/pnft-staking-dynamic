@@ -47,5 +47,5 @@ Walk-Forward پاکسازی‌شده و تحریم‌شده، ویژگی‌ها�
 | منشأ | زنجیره هویت یک مصنوع؛ `NOT_RECORDED` وقتی صادقانه نامعلوم است |
 | INV-NNN / BUG-NNN / CHG-NNNN | ناورداها / دفتر باگ فارنزیک / رجیستری تغییرات |
 
-واژه‌نامه کامل: [glossary.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/reference/glossary.md)
-· پرسش‌ها: [faq.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/reference/faq.md).
+واژه‌نامه کامل: [glossary.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/reference/glossary.md)
+· پرسش‌ها: [faq.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/reference/faq.md).

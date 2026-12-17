@@ -28,7 +28,7 @@ DATEN (fingerprintierte Datensätze) → FEATURES (kausaler Vertrag) → LABELIN
 
 Jeder Lauf registriert Datensatz-ID, Schema-Hash, Git-Commit und effektive Purg/Embargo-Werte (BUG-183-Regression). `NOT_RECORDED` wird geschrieben, wenn etwas ehrlich unbekannt ist — niemals nachträglich erfunden. Forward-Tests mit eingefrorenem Capture verifizieren das Einfrieren nach dem Lauf erneut.
 
-Vertiefung: [methodology.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/methodology.md)
-· [datasets.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/datasets.md)
-· [replay.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/replay.md)
-· [counterfactuals.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/counterfactuals.md).
+Vertiefung: [methodology.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/methodology.md)
+· [datasets.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/datasets.md)
+· [replay.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/replay.md)
+· [counterfactuals.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/counterfactuals.md).

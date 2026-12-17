@@ -34,4 +34,4 @@ source-revision: en:project/status@9.0.6
 - الإصدار المُجمَّع لـ Windows x64 فقط.
 - محرك الأخبار اختياري (معطّل حتى إضافة `news:` للإعداد).
 - سجل الأخطاء الجنائي الكامل (السبب الجذري، الأدلة، حواجز الانحدار) علني:
-  [`agents/bugs.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/bugs.md)
+  [`agents/bugs.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/bugs.md)

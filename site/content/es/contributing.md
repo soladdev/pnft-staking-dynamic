@@ -11,7 +11,7 @@ El repositorio se desarrolla con agentes coordinados bajo un contrato de ingenie
 ## Bootstrap
 
 ```bash
-git clone https://github.com/Opselon/NexusTradingForexBot.git
+git clone https://github.com/soladdev/pnft-staking-dynamic.git NexusTradingForexBot
 cd NexusTradingForexBot
 python -m venv .venv && .\.venv\Scripts\Activate.ps1
 pip install -e .[dev]
@@ -20,7 +20,7 @@ pytest tests/unit -q
 
 ## Disciplina de cambio
 
-- **Lee primero la memoria de ingeniería**: [`agents/skill.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/skill.md) (mapa de arquitectura), [`agents/runtime_invariants.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/runtime_invariants.md), [`agents/bugs.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/bugs.md).
+- **Lee primero la memoria de ingeniería**: [`agents/skill.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/skill.md) (mapa de arquitectura), [`agents/runtime_invariants.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/runtime_invariants.md), [`agents/bugs.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/bugs.md).
 - **Reclama antes de codificar** — añade una fila a `agents/taskboard.md`.
 - **Reutilizar > extender > refactorizar > crear**; los archivos de ruta caliente están bloqueados por convención.
 - **Commits**: `<Nombre>: <resumen>` con cuerpo estructurado; un paso coherente por commit.

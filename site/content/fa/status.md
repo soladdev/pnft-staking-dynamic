@@ -29,6 +29,6 @@ source-revision: en:status@2026-09-02
 | سری ۷۰D · گیت اخبار · زمانی · MSLIE | 🟡 آزمایشی / 🔵 پژوهشی |
 | چند-بروکر | 📌 برنامه‌ریزی‌شده |
 
-ماتریس کامل: [capabilities.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/project/capabilities.md)
-· محدودیت‌های شناخته‌شده: [status.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/project/status.md)
-· دفتر رگبارهای صادقانه: [`agents/bugs.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/bugs.md).
+ماتریس کامل: [capabilities.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/project/capabilities.md)
+· محدودیت‌های شناخته‌شده: [status.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/project/status.md)
+· دفتر رگبارهای صادقانه: [`agents/bugs.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/bugs.md).

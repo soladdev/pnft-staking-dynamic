@@ -35,4 +35,4 @@ source-revision: en:project/status@9.0.6
 - انتشار بسته‌بندی‌شده فقط Windows x64.
 - موتور خبر opt-in است (تا افزودن بلوک `news:` در پیکربندی غیرفعال).
 - دفتر کامل باگ‌ها (علت ریشه، شواهد، گاردهای رگرسیون) عمومی است:
-  [`agents/bugs.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/bugs.md)
+  [`agents/bugs.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/bugs.md)

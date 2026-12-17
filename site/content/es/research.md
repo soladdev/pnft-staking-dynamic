@@ -28,7 +28,7 @@ DATOS (datasets con huella) → CARACTERÍSTICAS (contrato causal) → ETIQUETAD
 
 Cada ejecución registra dataset ID, hash de esquema, commit de git y purga/embargo efectivos (regresión BUG-183). `NOT_RECORDED` se escribe cuando honestamente se desconoce — nunca se rellena a posteriori. Los tests hacia adelante con captura congelada re-verifican la congelación tras la ejecución.
 
-Profundizar: [methodology.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/methodology.md)
-· [datasets.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/datasets.md)
-· [replay.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/replay.md)
-· [counterfactuals.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/counterfactuals.md).
+Profundizar: [methodology.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/methodology.md)
+· [datasets.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/datasets.md)
+· [replay.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/replay.md)
+· [counterfactuals.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/counterfactuals.md).

@@ -44,5 +44,5 @@ connect time, not by convention.
 ## Also read
 
 - [Project status](../project/status.md) — what is certified vs experimental
-- [Runtime invariants](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/runtime_invariants.md) (INV-001…)
+- [Runtime invariants](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/runtime_invariants.md) (INV-001…)
 - [Troubleshooting](../guides/troubleshooting.md)

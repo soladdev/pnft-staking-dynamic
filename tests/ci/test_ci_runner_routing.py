@@ -139,7 +139,7 @@ def test_unquoted_on_does_not_hide_outputs():
 # ---------------------------------------------------------------------------
 # runner_select.py — the documented selection scenarios (section 12).
 # ---------------------------------------------------------------------------
-_REPO = "Opselon/NexusTradingForexBot"
+_REPO = "soladdev/pnft-staking-dynamic"
 _LINUX = ("self-hosted", "Linux", "X64")
 _WIN = ("self-hosted", "Windows", "X64")
 _MAC = ("self-hosted", "macOS", "ARM64")
@@ -289,7 +289,7 @@ def test_malformed_repository_identifier_fails_open(monkeypatch=None):
 def test_reusable_workflow_outputs_are_unusable_in_this_repo():
     """Documented platform restriction (verified by experiment, 2026-11).
 
-    A reusable workflow in Opselon/NexusTradingForexBot cannot declare
+    A reusable workflow in soladdev/pnft-staking-dynamic cannot declare
     workflow-level ``outputs:``: every form tested (with/without
     description, with/without a workflow_dispatch trigger) makes GitHub
     reject the callee at load time, failing every caller with ZERO jobs.

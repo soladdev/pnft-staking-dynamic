@@ -201,7 +201,7 @@ class TestPipelineFetchesJobLog:
                             "conclusion": "failure",
                             "app": {"name": "GitHub Actions"},
                             "html_url": "https://github.com/Opselon/NexusTradingForexBot/actions/runs/36622879481/job/109592443880",
-                            "url": "https://api.github.com/repos/Opselon/NexusTradingForexBot/check-runs/109592443880",
+                            "url": "https://api.github.com/repos/soladdev/pnft-staking-dynamic/check-runs/109592443880",
                             "output": {"title": None, "summary": None, "text": None},
                             "started_at": "2026-09-29T19:57:00Z",
                             "completed_at": "2026-09-29T19:58:00Z",
@@ -235,13 +235,13 @@ class TestPipelineFetchesJobLog:
         )
         # Binary endpoint: scripted separately (get_bytes uses its own keying).
         transport.responses["jobs/109592443880/logs"] = COPILOT_LOG
-        return GitHubClient("Opselon/NexusTradingForexBot", transport)
+        return GitHubClient("soladdev/pnft-staking-dynamic", transport)
 
     def test_agent_check_gets_log_failures(self) -> None:
         client = self._client()
         ev = collect_evidence(
             client=client,
-            repo="Opselon/NexusTradingForexBot",
+            repo="soladdev/pnft-staking-dynamic",
             pr=594,
             options=EvidenceOptions(fetch_logs=True, fetch_artifacts=True),
         )
@@ -258,7 +258,7 @@ class TestPipelineFetchesJobLog:
         client = self._client()
         ev = collect_evidence(
             client=client,
-            repo="Opselon/NexusTradingForexBot",
+            repo="soladdev/pnft-staking-dynamic",
             pr=594,
             options=EvidenceOptions(fetch_logs=False, fetch_artifacts=False),
         )
@@ -270,7 +270,7 @@ class TestPipelineFetchesJobLog:
         client = self._client()
         ev = collect_evidence(
             client=client,
-            repo="Opselon/NexusTradingForexBot",
+            repo="soladdev/pnft-staking-dynamic",
             pr=594,
             options=EvidenceOptions(fetch_logs=True, fetch_artifacts=True),
         )

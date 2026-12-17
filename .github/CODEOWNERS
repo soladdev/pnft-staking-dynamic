@@ -1,7 +1,7 @@
 # CODEOWNERS — integration-surface ownership registry (NexusTradingForexBot)
 #
 # Governance note: this fleet currently operates as a SINGLE GitHub account
-# (Opselon) across all agent sessions, so server-side *required review* cannot
+# (soladdev) across all agent sessions, so server-side *required review* cannot
 # be satisfied (GitHub forbids author self-approval). Until agent identities
 # are separated into distinct accounts, this file is the authoritative
 # OWNER-MAP for conflict arbitration + a ready-made ruleset input:
@@ -11,42 +11,42 @@
 # account that can act on their behalf today.
 
 # Default integration authority (Merge Commander lane)
-*                       @Opselon
+*                       @soladdev
 
 # CI/CD + workflow triggers + release gates (Agent-10 / GitReleaseGuardian)
-/.github/workflows/     @Opselon
-/scripts/ci/            @Opselon
-/installer/             @Opselon
+/.github/workflows/     @soladdev
+/scripts/ci/            @soladdev
+/installer/             @soladdev
 
 # Dependency governance (dependabot lane + drift gate owner)
-/.github/dependabot.yml @Opselon
-/pyproject.toml         @Opselon
-/requirements.lock      @Opselon
-/requirements.txt       @Opselon
-/uv.lock                @Opselon
+/.github/dependabot.yml @soladdev
+/pyproject.toml         @soladdev
+/requirements.lock      @soladdev
+/requirements.txt       @soladdev
+/uv.lock                @soladdev
 
 # Risk & capital protection core (Agent-15 lane)
-/src/nexus_scalp/risk/  @Opselon
+/src/nexus_scalp/risk/  @soladdev
 
 # Order execution / dispatch / lifecycle (Agent-6 / Agent-7 lanes)
-/src/nexus_scalp/execution/ @Opselon
-/src/nexus_scalp/application/live/ @Opselon
-/src/nexus_scalp/application/live_engine.py @Opselon
+/src/nexus_scalp/execution/ @soladdev
+/src/nexus_scalp/application/live/ @soladdev
+/src/nexus_scalp/application/live_engine.py @soladdev
 
 # Model lifecycle / artifact trust / training (Agent-3 / Agent-4 / ML lanes)
-/src/nexus_scalp/model_generation/ @Opselon
-/src/nexus_scalp/signals/          @Opselon
+/src/nexus_scalp/model_generation/ @soladdev
+/src/nexus_scalp/signals/          @soladdev
 
 # Self-update trust root (updater lives under release/)
-/src/nexus_scalp/release/ @Opselon
+/src/nexus_scalp/release/ @soladdev
 
 # Persistence / audit DB (Agent-17 lane)
-/src/nexus_scalp/adapters/database/ @Opselon
-/src/nexus_scalp/database/          @Opselon
+/src/nexus_scalp/adapters/database/ @soladdev
+/src/nexus_scalp/database/          @soladdev
 
 # Security-sensitive surfaces (Agent-9 / WEB-AUTH lane)
-/src/nexus_scalp/web/auth.py @Opselon
-/scripts/security/           @Opselon
+/src/nexus_scalp/web/auth.py @soladdev
+/scripts/security/           @soladdev
 
 # Multi-agent contract + taskboard/bug ledger (Coordinator)
-/agents/ @Opselon
+/agents/ @soladdev

@@ -949,7 +949,7 @@ def register_provisioning_routes(app: Any, _err: Any, _log_err: Any) -> None:
                 message=exc.message,
                 remedy=(
                     "Use the GitHub verification panel above: connect, star "
-                    "Opselon/NexusTradingForexBot, verify, then retry the download."
+                    "soladdev/pnft-staking-dynamic, verify, then retry the download."
                 ),
             )
         except OfficialBundleError as exc:

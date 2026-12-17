@@ -262,7 +262,7 @@ def test_await_verification_survives_transient_errors(
                 "verification_state": "VerifiedStarred",
                 "entitlement_state": "VerifiedStarred",
                 "github_login": "octocat",
-                "repository": "Opselon/NexusTradingForexBot",
+                "repository": "soladdev/pnft-staking-dynamic",
             }
 
     svc = PlatformLinkService(

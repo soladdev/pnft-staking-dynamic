@@ -217,7 +217,7 @@ def _release_manifest_example() -> dict:
     return {
         "tag_name": "v9.1.0",
         "prerelease": False,
-        "html_url": "https://github.com/Opselon/NexusTradingForexBot/releases/tag/v9.1.0",
+        "html_url": "https://github.com/soladdev/pnft-staking-dynamic/releases/tag/v9.1.0",
         "assets": [
             {
                 "name": "NexusScalpEngine-9.1.0-win-x64.zip",

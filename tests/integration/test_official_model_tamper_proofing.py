@@ -396,7 +396,7 @@ def test_unmanifested_payload_filename_rejected(drill):
         "sha256": digest,
         "size": 7,
         "url": (
-            "https://github.com/Opselon/NexusTradingForexBot/releases/download/model-1.0.0/evil.dll"
+            "https://github.com/soladdev/pnft-staking-dynamic/releases/download/model-1.0.0/evil.dll"
         ),
     }
     from nexus_scalp.model_provisioning import official as off

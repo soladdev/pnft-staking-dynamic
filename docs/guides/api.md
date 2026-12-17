@@ -82,4 +82,4 @@ Route modules: `src/nexus_scalp/web/` (`server.py` + domain modules:
 `debug_research_routes.py`, `diagnostics_state_routes.py`,
 `news_liquidity_mslie_routes.py`, `factory_routes.py`, `db_console.py`, …).
 Contracts are indexed in
-[`agents/contracts.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/contracts.md).
+[`agents/contracts.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/contracts.md).

@@ -284,7 +284,7 @@ def test_gate_allows_when_verified(
             "verification_state": "VerifiedStarred",
             "entitlement_state": "VerifiedStarred",
             "github_login": "octocat",
-            "repository": "Opselon/NexusTradingForexBot",
+            "repository": "soladdev/pnft-staking-dynamic",
         }
     )  # type: ignore[assignment]
     status = svc.require_download_authorization()
@@ -426,7 +426,7 @@ class _MockPlatformHandler(BaseHTTPRequestHandler):
                         "client_token": "nsc_mocktoken123",
                         "verification_state": "VerifiedStarred",
                         "entitlement_state": "VerifiedStarred",
-                        "repository": "Opselon/NexusTradingForexBot",
+                        "repository": "soladdev/pnft-staking-dynamic",
                     }
                 )
             return

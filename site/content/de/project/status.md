@@ -36,4 +36,4 @@ source-revision: en:project/status@9.0.6
 - Gepacktes Release nur für Windows x64.
 - Die News-Engine ist Opt-in (deaktiviert bis `news:`-Block in der Konfig).
 - Das vollständige forensische Bug-Ledger (Ursachen, Belege, Regressionsschutz)
-  ist öffentlich: [`agents/bugs.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/bugs.md)
+  ist öffentlich: [`agents/bugs.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/bugs.md)

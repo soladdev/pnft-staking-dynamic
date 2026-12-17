@@ -11,10 +11,10 @@ lang: en
 This repository is developed by multiple coordinated AI agents under a strict
 contract. A human contributor benefits from the same discipline:
 
-1. [`agents/skill.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/skill.md) — authoritative architecture map
-2. [`agents/multi-agent-git-contract.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/multi-agent-git-contract.md) — the collaboration contract
-3. [`agents/contracts.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/contracts.md) + [`agents/runtime_invariants.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/runtime_invariants.md) — contracts & invariants
-4. [`agents/bugs.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/bugs.md) — don't re-discover known bugs
+1. [`agents/skill.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/skill.md) — authoritative architecture map
+2. [`agents/multi-agent-git-contract.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/multi-agent-git-contract.md) — the collaboration contract
+3. [`agents/contracts.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/contracts.md) + [`agents/runtime_invariants.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/runtime_invariants.md) — contracts & invariants
+4. [`agents/bugs.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/bugs.md) — don't re-discover known bugs
 
 ## 1. Where things live
 
@@ -43,7 +43,7 @@ keeping belongs in one of the folders above.
 ## 2. Bootstrap
 
 ```bash
-git clone https://github.com/Opselon/NexusTradingForexBot.git
+git clone https://github.com/soladdev/pnft-staking-dynamic.git NexusTradingForexBot
 cd NexusTradingForexBot
 python -m venv .venv && .\.venv\Scripts\Activate.ps1
 pip install -e ".[dev]"

@@ -42,4 +42,4 @@ nexus config --validate path/to/config.yaml
 
 ## دوكر
 
-يحدد `docker-compose.yml` + `.env.example` عقد متغيرات البيئة للحاوية (افتراضيات آمنة بلا أسرار). التفاصيل في [`docs/docker.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/docker.md).
+يحدد `docker-compose.yml` + `.env.example` عقد متغيرات البيئة للحاوية (افتراضيات آمنة بلا أسرار). التفاصيل في [`docs/docker.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/docker.md).

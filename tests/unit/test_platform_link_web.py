@@ -67,7 +67,7 @@ def test_platform_status_reports_not_connected(client: TestClient) -> None:
     assert payload["success"] is True
     platform: dict[str, Any] = payload["platform"]
     assert platform["state"] == "NOT_CONNECTED"
-    assert platform["repository"] == "Opselon/NexusTradingForexBot"
+    assert platform["repository"] == "soladdev/pnft-staking-dynamic"
 
 
 def test_connect_poll_without_session_is_not_connected(client: TestClient) -> None:

@@ -121,10 +121,10 @@ decision in `docs/decisions/` naming the tooling that requires the path.
 | Language | Status |
 | :--- | :--- |
 | 🇬🇧 [English](index.md) | Source of truth (complete) |
-| 🇮🇷 [فارسی](https://opselon.github.io/NexusTradingForexBot/fa/) | Persian (partial — core pages) |
-| 🇪🇸 [Español](https://opselon.github.io/NexusTradingForexBot/es/) | Spanish (partial — core pages) |
-| 🇸🇦 [العربية](https://opselon.github.io/NexusTradingForexBot/ar/) | Arabic (partial — core pages) |
-| 🇩🇪 [Deutsch](https://opselon.github.io/NexusTradingForexBot/de/) | German (partial — core pages) |
+| 🇮🇷 [فارسی](../site/content/fa/index.md) | Persian (partial — core pages) |
+| 🇪🇸 [Español](../site/content/es/index.md) | Spanish (partial — core pages) |
+| 🇸🇦 [العربية](../site/content/ar/index.md) | Arabic (partial — core pages) |
+| 🇩🇪 [Deutsch](../site/content/de/index.md) | German (partial — core pages) |
 
 Translation coverage and staleness are audited by
 `scripts/docs/check_translations.py`. See

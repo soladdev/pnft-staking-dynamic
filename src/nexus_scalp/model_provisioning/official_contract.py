@@ -14,7 +14,7 @@ MAX_FILE_BYTES = 512 * 1024 * 1024
 MAX_TOTAL_BYTES = 1024 * 1024 * 1024
 REQUIRED_FILES = frozenset({"model.pt", "model.scaler.npz", "model.meta.json"})
 ALLOWED_FILES = REQUIRED_FILES | {"dataset.parquet"}
-RELEASE_BASE = "https://github.com/Opselon/NexusTradingForexBot/releases/download"
+RELEASE_BASE = "https://github.com/soladdev/pnft-staking-dynamic/releases/download"
 
 
 def require(condition: bool, code: str, detail: str) -> None:

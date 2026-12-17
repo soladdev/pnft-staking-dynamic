@@ -59,4 +59,4 @@ OrderManager (روتر ۶۰-سناریویی · ۱۱ وضعیت پوزیشن · 
 ## ادامه
 
 - [نقشه سیستم](/architecture/system-map/) (انگلیسی) · [جریان داده](/architecture/data-flow/) (انگلیسی)
-- نقشه داخلی معتبر: [`agents/skill.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/skill.md)
+- نقشه داخلی معتبر: [`agents/skill.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/skill.md)

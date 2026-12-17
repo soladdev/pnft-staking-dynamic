@@ -101,7 +101,7 @@ def _token_line(svc: PlatformLinkService) -> str:
 
 
 def render_status_panel(status: LinkStatus, svc: PlatformLinkService) -> Panel:
-    repo = status.repository or "Opselon/NexusTradingForexBot"
+    repo = status.repository or "soladdev/pnft-staking-dynamic"
     state = status.state
     who = f"@{status.github_login or '?'}"
     lines: list[str] = []
@@ -146,7 +146,7 @@ def render_status_panel(status: LinkStatus, svc: PlatformLinkService) -> Panel:
 # boot offer, download-gate recovery all render the same copy).
 # ---------------------------------------------------------------------------
 
-_REPO_URL = "https://github.com/Opselon/NexusTradingForexBot"
+_REPO_URL = "https://github.com/soladdev/pnft-staking-dynamic"
 
 
 def render_star_promo(repo: str | None = None, url: str | None = None) -> Panel:
@@ -156,7 +156,7 @@ def render_star_promo(repo: str | None = None, url: str | None = None) -> Panel:
     give a Star ⭐ → write Y to confirm → verification (may take time) →
     official models with benchmark / edge / winrate unlock for download.
     """
-    repo = repo or "Opselon/NexusTradingForexBot"
+    repo = repo or "soladdev/pnft-staking-dynamic"
     url = url or _REPO_URL
     body = "\n".join(
         [

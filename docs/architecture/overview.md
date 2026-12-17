@@ -64,4 +64,4 @@ rebuildable from immutable ledgers.
 - [Data flow](data-flow.md) — tick → decision, end to end
 - [Runtime](runtime.md) — the LiveEngine loop
 - [Research stack](research-stack.md) — how candidates are made and judged
-- Authoritative internal map: [`agents/skill.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/skill.md)
+- Authoritative internal map: [`agents/skill.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/skill.md)

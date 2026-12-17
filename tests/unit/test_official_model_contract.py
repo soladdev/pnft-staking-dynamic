@@ -37,7 +37,7 @@ def manifest_fixture(key):
         name: {
             "sha256": digest,
             "size": 7,
-            "url": f"https://github.com/Opselon/NexusTradingForexBot/releases/download/model-1.0.0/{name}",
+            "url": f"https://github.com/soladdev/pnft-staking-dynamic/releases/download/model-1.0.0/{name}",
         }
         for name in ("model.pt", "model.scaler.npz", "model.meta.json")
     }
@@ -128,7 +128,7 @@ def test_signed_contract_mismatch_rejected(signing_key, field, value):
         lambda m: m["files"]["model.pt"].update(size=True),
         lambda m: m["files"]["model.pt"].update(url="http://example.test/model.pt"),
         lambda m: m["files"]["model.pt"].update(
-            url="https://github.com/Opselon/NexusTradingForexBot/releases/download/official-model-stable/model.pt"
+            url="https://github.com/soladdev/pnft-staking-dynamic/releases/download/official-model-stable/model.pt"
         ),
         lambda m: m["files"]["model.pt"].update(mirrors=["http://example.test/model.pt"]),
     ],
@@ -145,7 +145,7 @@ def test_default_discovery(monkeypatch):
     monkeypatch.delenv(off.OFFICIAL_BASE_URL_ENV, raising=False)
     assert (
         off.OfficialBundleSource().manifest_url()
-        == "https://github.com/Opselon/NexusTradingForexBot/releases/download/official-model-stable/manifest.json"
+        == "https://github.com/soladdev/pnft-staking-dynamic/releases/download/official-model-stable/manifest.json"
     )
 
 

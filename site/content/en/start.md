@@ -47,7 +47,7 @@ Market Data → Causal Features (50D live / 70D research) → Inference Validato
 ## Run it in 60 seconds
 
 ```bash
-git clone https://github.com/Opselon/NexusTradingForexBot.git
+git clone https://github.com/soladdev/pnft-staking-dynamic.git NexusTradingForexBot
 cd NexusTradingForexBot
 python -m venv .venv && source .venv/bin/activate   # Windows: .\.venv\Scripts\Activate.ps1
 pip install -e .[dev]
@@ -57,4 +57,4 @@ nexus start           # PAPER mode (safe default) → http://127.0.0.1:8080
 
 End users can download the packaged Windows release (no Python needed) from
 GitHub Releases, or use the PowerShell bootstrap installer. Full instructions:
-[Installation](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/getting-started/installation.md).
+[Installation](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/getting-started/installation.md).

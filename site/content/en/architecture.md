@@ -43,7 +43,7 @@ Market Data (MT5 / ZMQ / paper)
 - Model bundles pass a **10-gate load gate** at every attach; width/hash
   mismatch blocks loudly, never silently.
 
-Deep dive: [overview.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/architecture/overview.md)
-· [data-flow.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/architecture/data-flow.md)
-· [model-pipeline.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/architecture/model-pipeline.md)
-· internal authoritative map: [`agents/skill.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/skill.md).
+Deep dive: [overview.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/architecture/overview.md)
+· [data-flow.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/architecture/data-flow.md)
+· [model-pipeline.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/architecture/model-pipeline.md)
+· internal authoritative map: [`agents/skill.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/skill.md).

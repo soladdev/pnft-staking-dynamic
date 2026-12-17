@@ -35,5 +35,5 @@ source-revision: en:roadmap@2026-09-02
 تجريد الوسيط بعد MT5 (درز `IMT5Port`) · ملف PostgreSQL اختياري · استخراج open-core انتقائي.
 
 خارطة الطريق الكاملة بمعايير الإتمام:
-[roadmap.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/project/roadmap.md).
+[roadmap.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/project/roadmap.md).
 البنود الجديدة تدخل عبر لوحة المهام بمالكٍ ومعيار إتمام.

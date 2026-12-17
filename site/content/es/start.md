@@ -42,7 +42,7 @@ Datos de mercado → Características causales (50D vivo / 70D investigación) �
 ## Ejecútalo en 60 segundos
 
 ```bash
-git clone https://github.com/Opselon/NexusTradingForexBot.git
+git clone https://github.com/soladdev/pnft-staking-dynamic.git NexusTradingForexBot
 cd NexusTradingForexBot
 python -m venv .venv && source .venv/bin/activate   # Windows: .\.venv\Scripts\Activate.ps1
 pip install -e .[dev]
@@ -50,4 +50,4 @@ nexus doctor          # diagnóstico de solo lectura
 nexus start           # modo PAPER (seguro por defecto) → http://127.0.0.1:8080
 ```
 
-Los usuarios finales pueden descargar la versión empaquetada para Windows (sin Python) desde GitHub Releases o usar el instalador de PowerShell. Instrucciones completas: [Instalación](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/getting-started/installation.md).
+Los usuarios finales pueden descargar la versión empaquetada para Windows (sin Python) desde GitHub Releases o usar el instalador de PowerShell. Instrucciones completas: [Instalación](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/getting-started/installation.md).

@@ -54,7 +54,7 @@ def prepare_manifest(src: Path, version: str, bundle_id: str = "", key_id: str =
         name: {
             "sha256": _sha(src / name),
             "size": (src / name).stat().st_size,
-            "url": f"https://github.com/Opselon/NexusTradingForexBot/releases/download/model-{version}/{name}",
+            "url": f"https://github.com/soladdev/pnft-staking-dynamic/releases/download/model-{version}/{name}",
             "mirrors": [],
         }
         for name in names

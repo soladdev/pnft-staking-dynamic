@@ -31,8 +31,8 @@ from nexus_scalp.observability.logging import get_logger
 
 logger = get_logger("nexus_scalp.cli.handshake")
 
-REPO = "Opselon/NexusTradingForexBot"
-REPO_URL = "https://github.com/Opselon/NexusTradingForexBot"
+REPO = "soladdev/pnft-staking-dynamic"
+REPO_URL = "https://github.com/soladdev/pnft-staking-dynamic"
 
 #: origins that mean "this bundle did NOT come from the signed official chain"
 _LOCAL_ORIGINS = {"USER_TRAINED", "GOVERNED", "DEV_STARTER", "UNKNOWN", ""}

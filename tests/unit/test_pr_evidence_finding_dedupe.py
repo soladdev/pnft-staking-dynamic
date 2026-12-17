@@ -8,7 +8,7 @@ from nexus_scalp.pr_evidence.collectors import EvidenceOptions, collect_evidence
 from nexus_scalp.pr_evidence.github_client import GitHubClient
 from nexus_scalp.pr_evidence.models import FailureCategory
 
-_REPO = "Opselon/NexusTradingForexBot"
+_REPO = "soladdev/pnft-staking-dynamic"
 _SHA = "a" * 40
 _PR = 999
 _PATH = "src/some/package/module.py"

@@ -28,7 +28,7 @@ source-revision: en:research@2026-09-02
 
 هر اجرا شناسه دیتاست، هش اسکیما، کامیت گیت و مقادیر مؤثر purge/embargo (رگرسیون BUG-183) را ثبت می‌کند. `NOT_RECORDED` زمانی صادقانه نوشته می‌شود که اطلاعاتی وجود ندارد — هرگز پس‌کاشت نمی‌شود. تست‌های رو به جلو با کپچر منجمد، پس از اجرا انجماد خود را دوباره تأیید می‌کنند.
 
-عمق بیشتر: [methodology.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/methodology.md)
-· [datasets.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/datasets.md)
-· [replay.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/replay.md)
-· [counterfactuals.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/counterfactuals.md).
+عمق بیشتر: [methodology.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/methodology.md)
+· [datasets.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/datasets.md)
+· [replay.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/replay.md)
+· [counterfactuals.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/counterfactuals.md).

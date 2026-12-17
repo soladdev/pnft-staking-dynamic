@@ -30,7 +30,7 @@ def fetch_candidate(api, tag: str, dest_dir) -> None:
         raise
 
 
-REPOSITORY = "Opselon/NexusTradingForexBot"
+REPOSITORY = "soladdev/pnft-staking-dynamic"
 CANDIDATE_FILES = {
     "model.pt": 512 * 1024 * 1024,
     "model.scaler.npz": 1024 * 1024,

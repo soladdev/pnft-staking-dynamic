@@ -35,5 +35,5 @@ Candidato de promoción de liquidez temporal (`scalp_v4_temporal_candidate`) · 
 Abstracción de bróker más allá de MT5 (costura `IMT5Port`) · perfil opcional PostgreSQL · extracción open-core selectiva.
 
 Hoja de ruta completa con criterios de cierre:
-[roadmap.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/project/roadmap.md).
+[roadmap.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/project/roadmap.md).
 Los ítems nuevos entran por el taskboard con un responsable y un criterio de cierre.

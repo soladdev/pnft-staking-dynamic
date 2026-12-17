@@ -47,6 +47,6 @@ checksum verification, `minimum_model_version` matrix, honest
 `RELEASE_NOT_FOUND` / `NO_UPDATE` states, update blocked while LIVE,
 rollback ends FAILED_SAFE with exit 1 on failure (BUG-173).
 
-Full reference: [`docs/RELEASE.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/RELEASE.md).
+Full reference: [`docs/RELEASE.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/RELEASE.md).
 The end-to-end process (branches → PR gates → release cut → hotfix) is
 described in [Test, Build & Release Workflow](workflow-test-build-release.md).

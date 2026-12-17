@@ -48,4 +48,4 @@ no database.
 ## Docker persistence
 
 Named volumes `nexus-artifacts` + `nexus-data`; the container runs the
-migration gate at boot. See [`docs/docker.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/docker.md).
+migration gate at boot. See [`docs/docker.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/docker.md).

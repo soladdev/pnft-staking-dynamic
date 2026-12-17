@@ -47,5 +47,5 @@ Walk-Forward منقّى ومحجور، خصائص سببية صارمة، معا
 | المصدر | سلسلة هوية المخرج؛ `NOT_RECORDED` عند المجهول الصادق |
 | INV-NNN / BUG-NNN / CHG-NNNN | الثوابت / سجل الأخطاء الجنائي / سجل التغييرات |
 
-المسرد الكامل: [glossary.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/reference/glossary.md)
-· الأسئلة: [faq.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/reference/faq.md).
+المسرد الكامل: [glossary.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/reference/glossary.md)
+· الأسئلة: [faq.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/reference/faq.md).

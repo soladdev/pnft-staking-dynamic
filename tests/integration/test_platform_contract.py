@@ -42,7 +42,7 @@ CANONICAL_CLIENT_ME: dict[str, Any] = {
     "request_id": "req-contract-1",
     "github_login": "octocat",
     "installation_id": "install-contract-1",
-    "repository": "Opselon/NexusTradingForexBot",
+    "repository": "soladdev/pnft-staking-dynamic",
     # Legacy fields (kept; older code paths still read them).
     "verification_state": "VerifiedStarred",
     "entitlement_state": "VerifiedStarred",
@@ -54,7 +54,7 @@ CANONICAL_CLIENT_ME: dict[str, Any] = {
     },
     "identity": {
         "github_login": "octocat",
-        "repository": "Opselon/NexusTradingForexBot",
+        "repository": "soladdev/pnft-staking-dynamic",
     },
     "entitlement": {
         "state": "VerifiedStarred",
@@ -140,7 +140,7 @@ def test_client_me_canonical_shape(contract_client: PlatformClient) -> None:
 
     # Top-level identity + repository (legacy fields MUST stay).
     assert me["github_login"] == "octocat"
-    assert me["repository"] == "Opselon/NexusTradingForexBot"
+    assert me["repository"] == "soladdev/pnft-staking-dynamic"
     assert me["installation_id"] == "install-contract-1"
     assert me["success"] is True
     assert isinstance(me["request_id"], str) and me["request_id"]
@@ -174,7 +174,7 @@ def test_client_me_legacy_only_shape_still_maps() -> None:
     """An older server (no decision/model blocks) must not crash the client."""
     legacy = {
         "github_login": "octocat",
-        "repository": "Opselon/NexusTradingForexBot",
+        "repository": "soladdev/pnft-staking-dynamic",
         "installation_id": "install-legacy",
         "verification_state": "VerifiedStarred",
         "entitlement_state": "VerifiedStarred",

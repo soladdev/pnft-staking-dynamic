@@ -36,5 +36,5 @@ source-revision: en:getting-started/first-run@9.0.6
 ## مطالعه بیشتر
 
 - [وضعیت پروژه](/project/status/) — چه چیزی گواهی‌شده است و چه چیزی آزمایشی
-- [ناورداهای زمان اجرا](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/runtime_invariants.md) (INV-001…)
+- [ناورداهای زمان اجرا](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/runtime_invariants.md) (INV-001…)
 - [عیب‌یابی](/guides/troubleshooting/)

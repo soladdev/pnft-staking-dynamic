@@ -51,10 +51,10 @@ docs/
 | Language | Status |
 | :--- | :--- |
 | 🇬🇧 [English](index.md) | Source of truth (complete) |
-| 🇮🇷 [فارسی](https://opselon.github.io/NexusTradingForexBot/fa/) | Persian (partial — core pages) |
-| 🇪🇸 [Español](https://opselon.github.io/NexusTradingForexBot/es/) | Spanish (partial — core pages) |
-| 🇸🇦 [العربية](https://opselon.github.io/NexusTradingForexBot/ar/) | Arabic (partial — core pages) |
-| 🇩🇪 [Deutsch](https://opselon.github.io/NexusTradingForexBot/de/) | German (partial — core pages) |
+| 🇮🇷 [فارسی](https://soladdev.github.io/pnft-staking-dynamic/fa/) | Persian (partial — core pages) |
+| 🇪🇸 [Español](https://soladdev.github.io/pnft-staking-dynamic/es/) | Spanish (partial — core pages) |
+| 🇸🇦 [العربية](https://soladdev.github.io/pnft-staking-dynamic/ar/) | Arabic (partial — core pages) |
+| 🇩🇪 [Deutsch](https://soladdev.github.io/pnft-staking-dynamic/de/) | German (partial — core pages) |
 
 Translation coverage and staleness are audited by
 `scripts/docs/check_translations.py` — numbers, not vibes. See
@@ -65,11 +65,11 @@ Translation coverage and staleness are audited by
 The repository also carries a large body of agent-generated forensic and
 contract documentation. The most important entry points:
 
-- [`agents/skill.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/skill.md) — authoritative architecture map
-- [`agents/bugs.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/bugs.md) — forensic bug ledger (root causes, evidence, regression guards)
-- [`agents/runtime_invariants.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/runtime_invariants.md) — runtime invariants (INV-001…)
-- [`docs/70D_DATA_CONTRACT.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/70D_DATA_CONTRACT.md) — 70D canonical feature contract
-- [`docs/RELEASE.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/RELEASE.md) — release, installer, CLI, update & rollback guide
+- [`agents/skill.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/skill.md) — authoritative architecture map
+- [`agents/bugs.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/bugs.md) — forensic bug ledger (root causes, evidence, regression guards)
+- [`agents/runtime_invariants.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/runtime_invariants.md) — runtime invariants (INV-001…)
+- [`docs/70D_DATA_CONTRACT.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/70D_DATA_CONTRACT.md) — 70D canonical feature contract
+- [`docs/RELEASE.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/RELEASE.md) — release, installer, CLI, update & rollback guide
 
 These are internal engineering artifacts: preserved as-is, linked, and not
 rewritten by the documentation effort.

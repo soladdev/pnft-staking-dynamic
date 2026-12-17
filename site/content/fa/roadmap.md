@@ -34,5 +34,5 @@ source-revision: en:roadmap@2026-09-02
 
 انتزاع بروکر فراتر از MT5 (درز `IMT5Port`) · پروفایل اختیاری PostgreSQL · استخراج انتخابی open-core.
 
-نقشه راه کامل با معیارهای تکمیل: [roadmap.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/project/roadmap.md).
+نقشه راه کامل با معیارهای تکمیل: [roadmap.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/project/roadmap.md).
 آیتم‌های جدید از طریق taskboard با مالک و معیار تکمیل وارد می‌شوند.

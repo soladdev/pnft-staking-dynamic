@@ -108,8 +108,8 @@ try {
 
 # Nexus repository. Prefer HTTPS (tokenless, works everywhere); SSH is tried
 # first only when the caller already has SSH keys configured.
-$Script:RepoUrlHttps = "https://github.com/Opselon/NexusTradingForexBot.git"
-$Script:RepoUrlSsh   = "git@github.com:Opselon/NexusTradingForexBot.git"
+$Script:RepoUrlHttps = "https://github.com/soladdev/pnft-staking-dynamic.git"
+$Script:RepoUrlSsh   = "git@github.com:soladdev/pnft-staking-dynamic.git"
 
 # Server-side test seam (tests/installer/test_lifecycle.py): when these env
 # vars are set they override the acquisition URLs so lifecycle tests can run

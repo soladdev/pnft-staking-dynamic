@@ -36,7 +36,7 @@ purge/embargo (BUG-183 regression). `NOT_RECORDED` is written when honestly
 unknown — never backfilled. Frozen-capture forward tests re-verify their
 freeze after the run.
 
-Deep dive: [methodology.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/methodology.md)
-· [datasets.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/datasets.md)
-· [replay.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/replay.md)
-· [counterfactuals.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/counterfactuals.md).
+Deep dive: [methodology.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/methodology.md)
+· [datasets.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/datasets.md)
+· [replay.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/replay.md)
+· [counterfactuals.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/counterfactuals.md).

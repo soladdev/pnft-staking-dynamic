@@ -78,7 +78,7 @@ def bundle(tmp_path, monkeypatch):
         manifest[field] = manifest["files"][name]["sha256"]
     for name, entry in manifest["files"].items():
         entry["url"] = (
-            f"https://github.com/Opselon/NexusTradingForexBot/releases/download/model-1.0.0/{name}"
+            f"https://github.com/soladdev/pnft-staking-dynamic/releases/download/model-1.0.0/{name}"
         )
     manifest["signature"] = key.sign(official._canonical_payload(manifest)).signature.hex()
     (source / "manifest.json").write_text(json.dumps(manifest))

@@ -11,7 +11,7 @@ Das Repository wird von koordinierten Agenten unter einem strengen Ingenieursver
 ## Bootstrap
 
 ```bash
-git clone https://github.com/Opselon/NexusTradingForexBot.git
+git clone https://github.com/soladdev/pnft-staking-dynamic.git NexusTradingForexBot
 cd NexusTradingForexBot
 python -m venv .venv && .\.venv\Scripts\Activate.ps1
 pip install -e .[dev]
@@ -20,7 +20,7 @@ pytest tests/unit -q
 
 ## Änderungsdiziplin
 
-- **Lies zuerst das Engineering-Gedächtnis**: [`agents/skill.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/skill.md) (Architekturkarte), [`agents/runtime_invariants.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/runtime_invariants.md), [`agents/bugs.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/bugs.md).
+- **Lies zuerst das Engineering-Gedächtnis**: [`agents/skill.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/skill.md) (Architekturkarte), [`agents/runtime_invariants.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/runtime_invariants.md), [`agents/bugs.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/bugs.md).
 - **Beanspruche, bevor du programmierst** — füge eine Zeile zu `agents/taskboard.md` hinzu.
 - **Wiederverwenden > erweitern > refaktorieren > erstellen**; Hot-Path-Dateien sind konventionsgesperrt.
 - **Commits**: `<Name>: <Zusammenfassung>` mit strukturiertem Body; ein kohärenter Schritt pro Commit.

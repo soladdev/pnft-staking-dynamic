@@ -79,4 +79,4 @@ learning loop is now impossible by construction).
 
 `MODEL_GOVERNANCE v2` · `MODEL_LOAD_GATE` · `SHADOW_PARITY` ·
 `PROMOTION_STATE_MACHINE` — indexed in
-[`agents/contracts.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/contracts.md).
+[`agents/contracts.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/contracts.md).

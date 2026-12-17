@@ -11,7 +11,7 @@ The shortest safe path. Every command below is part of the verified CLI surface
 
 ```bash
 # 1. Install (developers, from source)
-git clone https://github.com/Opselon/NexusTradingForexBot.git
+git clone https://github.com/soladdev/pnft-staking-dynamic.git NexusTradingForexBot
 cd NexusTradingForexBot
 python -m venv .venv && source .venv/bin/activate   # Windows: .\.venv\Scripts\Activate.ps1
 pip install -e ".[dev]"

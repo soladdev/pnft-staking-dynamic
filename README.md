@@ -6,30 +6,30 @@
     <sup>Hexagonal · Event-driven · MetaTrader 5 · XAUUSD M1 · Python 3.11</sup>
   </p>
   <p align="center">
-    <a href="https://opselon.github.io/NexusTradingForexBot/">English</a> ·
-    <a href="https://opselon.github.io/NexusTradingForexBot/fa/">فارسی</a> ·
-    <a href="https://opselon.github.io/NexusTradingForexBot/es/">Español</a> ·
-    <a href="https://opselon.github.io/NexusTradingForexBot/ar/">العربية</a> ·
-    <a href="https://opselon.github.io/NexusTradingForexBot/de/">Deutsch</a> ·
-    <a href="https://opselon.github.io/NexusTradingForexBot/">📚 Documentation</a>
+    <a href="docs/index.md">English</a> ·
+    <a href="site/content/fa/index.md">فارسی</a> ·
+    <a href="site/content/es/index.md">Español</a> ·
+    <a href="site/content/ar/index.md">العربية</a> ·
+    <a href="site/content/de/index.md">Deutsch</a> ·
+    <a href="docs/README.md">📚 Documentation</a>
   </p>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Opselon/NexusTradingForexBot/stargazers"><img src="https://img.shields.io/github/stars/Opselon/NexusTradingForexBot?style=for-the-badge&logo=github&label=%E2%AD%90%20Star&color=yellow" alt="GitHub stars" /></a>
-  <a href="https://github.com/Opselon/NexusTradingForexBot"><img src="https://img.shields.io/github/commit-activity/m/Opselon/NexusTradingForexBot?style=for-the-badge&logo=github&label=commits&color=2ea043" alt="commits this month" /></a>
-  <a href="https://github.com/Opselon/NexusTradingForexBot"><img src="https://img.shields.io/github/repo-size/Opselon/NexusTradingForexBot?style=for-the-badge&label=size&color=1f6feb" alt="repo size" /></a>
-  <a href="https://github.com/Opselon/NexusTradingForexBot/forks"><img src="https://img.shields.io/github/forks/Opselon/NexusTradingForexBot?style=for-the-badge&logo=github&color=8b949e" alt="forks" /></a>
-  <a href="https://github.com/Opselon/NexusTradingForexBot/issues"><img src="https://img.shields.io/github/issues/Opselon/NexusTradingForexBot?style=for-the-badge&logo=github&color=d29922" alt="open issues" /></a>
-  <a href="https://github.com/Opselon/NexusTradingForexBot/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Opselon/NexusTradingForexBot?style=for-the-badge&color=8957e5" alt="license" /></a>
+  <a href="https://github.com/soladdev/pnft-staking-dynamic/stargazers"><img src="https://img.shields.io/github/stars/soladdev/pnft-staking-dynamic?style=for-the-badge&logo=github&label=%E2%AD%90%20Star&color=yellow" alt="GitHub stars" /></a>
+  <a href="https://github.com/soladdev/pnft-staking-dynamic"><img src="https://img.shields.io/github/commit-activity/m/soladdev/pnft-staking-dynamic?style=for-the-badge&logo=github&label=commits&color=2ea043" alt="commits this month" /></a>
+  <a href="https://github.com/soladdev/pnft-staking-dynamic"><img src="https://img.shields.io/github/repo-size/soladdev/pnft-staking-dynamic?style=for-the-badge&label=size&color=1f6feb" alt="repo size" /></a>
+  <a href="https://github.com/soladdev/pnft-staking-dynamic/forks"><img src="https://img.shields.io/github/forks/soladdev/pnft-staking-dynamic?style=for-the-badge&logo=github&color=8b949e" alt="forks" /></a>
+  <a href="https://github.com/soladdev/pnft-staking-dynamic/issues"><img src="https://img.shields.io/github/issues/soladdev/pnft-staking-dynamic?style=for-the-badge&logo=github&color=d29922" alt="open issues" /></a>
+  <a href="https://github.com/soladdev/pnft-staking-dynamic/blob/main/LICENSE"><img src="https://img.shields.io/github/license/soladdev/pnft-staking-dynamic?style=for-the-badge&color=8957e5" alt="license" /></a>
   <br>
-  <a href="https://github.com/Opselon/NexusTradingForexBot/releases"><img src="https://img.shields.io/github/v/tag/Opselon/NexusTradingForexBot?label=release&sort=semver&style=for-the-badge" /></a>
-  <a href="https://github.com/Opselon/NexusTradingForexBot/actions/workflows/ci.yml"><img src="https://github.com/Opselon/NexusTradingForexBot/actions/workflows/ci.yml/badge.svg?style=for-the-badge" /></a>
-  <a href="https://github.com/Opselon/NexusTradingForexBot/actions/workflows/security.yml"><img src="https://github.com/Opselon/NexusTradingForexBot/actions/workflows/security.yml/badge.svg?style=for-the-badge" /></a>
+  <a href="https://github.com/soladdev/pnft-staking-dynamic/releases"><img src="https://img.shields.io/github/v/tag/soladdev/pnft-staking-dynamic?label=release&sort=semver&style=for-the-badge" /></a>
+  <a href="https://github.com/soladdev/pnft-staking-dynamic/actions/workflows/ci.yml"><img src="https://github.com/soladdev/pnft-staking-dynamic/actions/workflows/ci.yml/badge.svg?style=for-the-badge" /></a>
+  <a href="https://github.com/soladdev/pnft-staking-dynamic/actions/workflows/security.yml"><img src="https://github.com/soladdev/pnft-staking-dynamic/actions/workflows/security.yml/badge.svg?style=for-the-badge" /></a>
   <br>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.11-3776AB.svg?style=for-the-badge&logo=python&logoColor=white" /></a>
   <a href="https://pytorch.org/"><img src="https://img.shields.io/badge/PyTorch-2.2%2B-EE4C2C.svg?style=for-the-badge&logo=pytorch&logoColor=white" /></a>
-  <a href="https://opselon.github.io/NexusTradingForexBot/"><img src="https://img.shields.io/badge/Docs-GitHub_Pages-168AFF?style=for-the-badge&logo=github&logoColor=white" /></a>
+  <a href="docs/README.md"><img src="https://img.shields.io/badge/Docs-read_here-168AFF?style=for-the-badge&logo=github&logoColor=white" /></a>
   <a href="docs/project/status.md"><img src="https://img.shields.io/badge/Research-50D_live_·_70D_candidate-8A63D2?style=for-the-badge" /></a>
 </p>
 
@@ -83,7 +83,7 @@
 ## 🚀 Quick Start
 
 ```bash
-git clone https://github.com/Opselon/NexusTradingForexBot.git
+git clone https://github.com/soladdev/pnft-staking-dynamic.git NexusTradingForexBot
 cd NexusTradingForexBot
 python -m venv .venv
 # Windows PowerShell:  .\.venv\Scripts\Activate.ps1
@@ -127,7 +127,7 @@ What makes Nexus different is not a claim of alpha — it's **how claims are tre
 #### 🎁 End users — packaged release
 <sup style="color:#8b949e;">No Python needed · Windows x64 · double-click install</sup>
 
-Download from **[Releases →](https://github.com/Opselon/NexusTradingForexBot/releases)** and run:
+Download from **[Releases →](https://github.com/soladdev/pnft-staking-dynamic/releases)** and run:
 
 ```
 NexusScalpEngine-<version>-win-x64-setup.exe   →  installer (recommended)
@@ -147,7 +147,7 @@ NexusScalpEngine-<version>-win-x64-portable.zip →  unzip & run
 **Paste in PowerShell** — click top-right copy button:
 
 ```powershell
-iex (irm https://raw.githubusercontent.com/Opselon/NexusTradingForexBot/main/installer/install.ps1)
+iex (irm https://raw.githubusercontent.com/soladdev/pnft-staking-dynamic/main/installer/install.ps1)
 ```
 
 <details>
@@ -155,7 +155,7 @@ iex (irm https://raw.githubusercontent.com/Opselon/NexusTradingForexBot/main/ins
 
 ```powershell
 # Preview what it will do (no changes)
-iex (irm https://raw.githubusercontent.com/Opselon/NexusTradingForexBot/main/installer/install.ps1) -DryRun
+iex (irm https://raw.githubusercontent.com/soladdev/pnft-staking-dynamic/main/installer/install.ps1) -DryRun
 
 # Heal a broken install
 .\install.ps1 -Repair
@@ -269,10 +269,10 @@ Every stage is isolated behind hexagonal ports — every promotion requires an o
 > Docs → [control-center-ui.md](docs/architecture/control-center-ui.md)
 
 <p align="center">
-  <img src="pics/web.png" alt="Account Center — 1920px" width="49%">
-  <img src="pics/account-center-768px.png" alt="Account Center — 768px" width="49%">
-  <img src="pics/deep-state.png" alt="Deep state" width="49%">
-  <img src="pics/many-metrics.png" alt="Many metrics" width="49%">
+  <img src="pics/dashboard.png" alt="Dashboard in PAPER (simulation) mode" width="49%">
+  <img src="pics/accounting.png" alt="Accounting: simulated balance, equity and drawdown" width="49%">
+  <img src="pics/neural-studio.png" alt="Neural Model Studio" width="49%">
+  <img src="pics/trading.png" alt="Trading page: engine state and mode switch" width="49%">
 </p>
 
 ---
@@ -368,8 +368,8 @@ Quality docs → [docs/engineering/quality.md](docs/engineering/quality.md)
 </p>
 
 <p align="center">
-  <a href="https://github.com/Opselon/NexusTradingForexBot">
-    <img src="https://img.shields.io/github/stars/Opselon/NexusTradingForexBot?style=for-the-badge&logo=github&label=%E2%AD%90%20Star%20this%20repo&color=yellow" alt="Star this repo" />
+  <a href="https://github.com/soladdev/pnft-staking-dynamic">
+    <img src="https://img.shields.io/github/stars/soladdev/pnft-staking-dynamic?style=for-the-badge&logo=github&label=%E2%AD%90%20Star%20this%20repo&color=yellow" alt="Star this repo" />
   </a>
   <br>
   <sub>If this project is usable or profitable for you, please consider starring — it helps others discover Nexus and motivates the next release.</sub>
@@ -381,11 +381,11 @@ Quality docs → [docs/engineering/quality.md](docs/engineering/quality.md)
 ## Star History
 
 <p align="center">
-<a href="https://www.star-history.com/?repos=opselon%2Fnexustradingforexbot&type=date&legend=top-left">
+<a href="https://www.star-history.com/?repos=soladdev%2Fpnft-staking-dynamic&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=opselon/nexustradingforexbot&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=opselon/nexustradingforexbot&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=opselon/nexustradingforexbot&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=soladdev/pnft-staking-dynamic&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=soladdev/pnft-staking-dynamic&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=soladdev/pnft-staking-dynamic&type=date&legend=top-left" />
  </picture>
 </a>
 </p>
@@ -396,7 +396,7 @@ Quality docs → [docs/engineering/quality.md](docs/engineering/quality.md)
 
 ## 📚 Documentation
 
-**Site:** <https://opselon.github.io/NexusTradingForexBot/>
+**Start here:** [documentation index](docs/README.md)
 
 | Category | Entry points |
 |:---|:---|
@@ -408,7 +408,7 @@ Quality docs → [docs/engineering/quality.md](docs/engineering/quality.md)
 | Reference | [CLI reference](docs/reference/cli-reference.md) · [FAQ](docs/reference/faq.md) |
 | Contributing | [contribution guide](docs/contributing/contribution-guide.md) · [add a language](docs/contributing/add-language.md) |
 
-**Languages:** English (source) · [فارسی](https://opselon.github.io/NexusTradingForexBot/fa/) · [Español](https://opselon.github.io/NexusTradingForexBot/es/) · [العربية](https://opselon.github.io/NexusTradingForexBot/ar/) · [Deutsch](https://opselon.github.io/NexusTradingForexBot/de/) — RTL for Persian/Arabic; partial translations are marked honestly.
+**Languages:** English (source) · [فارسی](site/content/fa/index.md) · [Español](site/content/es/index.md) · [العربية](site/content/ar/index.md) · [Deutsch](site/content/de/index.md) — RTL for Persian/Arabic; partial translations are marked honestly.
 
 <details>
 <summary><b>Engineering memory & internal maps (maintainers)</b></summary>
@@ -457,6 +457,18 @@ pics/              Screenshots
 
 ---
 
+## 📬 Contact & Maintainer
+
+| | |
+|:---|:---|
+| **Maintainer** | [soladdev](https://github.com/soladdev) |
+| **Repository** | [soladdev/pnft-staking-dynamic](https://github.com/soladdev/pnft-staking-dynamic) |
+| **Bugs & questions** | [Open an issue](https://github.com/soladdev/pnft-staking-dynamic/issues) — never post account numbers, passwords or API keys |
+
+Nexus Scalp Engine was originally created by [Opselon](https://github.com/Opselon) (Capsizer) and is now maintained by soladdev.
+
+---
+
 ## 📌 Status & Roadmap
 
 Versioning is single-sourced in [`pyproject.toml`](pyproject.toml) (semver, stamped into every artifact) — the release badge reads the latest tag dynamically.
@@ -488,9 +500,10 @@ Full roadmap with dependencies & completion gates → [docs/project/roadmap.md](
 ---
 
 <p align="center">
-  <a href="https://opselon.github.io/NexusTradingForexBot/">Documentation</a> ·
+  <a href="docs/README.md">Documentation</a> ·
   <a href="docs/project/roadmap.md">Roadmap</a> ·
   <a href="docs/project/status.md">Status</a> ·
-  <a href="https://github.com/Opselon/NexusTradingForexBot/issues">Issues</a> ·
-  <a href="https://github.com/Opselon/NexusTradingForexBot/releases">Releases</a>
+  <a href="https://github.com/soladdev/pnft-staking-dynamic/issues">Issues</a> ·
+  <a href="#-contact--maintainer">Contact</a> ·
+  <a href="https://github.com/soladdev/pnft-staking-dynamic/releases">Releases</a>
 </p>

@@ -417,5 +417,5 @@ class TestRendering:
         """The stage must not embed any repo/PR/check specific string."""
         body = render_report(_evidence())
         assert _SHA not in body
-        assert "Opselon/" not in body
+        assert "soladdev/" not in body
         assert "github.com" not in body

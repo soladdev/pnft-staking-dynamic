@@ -31,6 +31,6 @@ real-data walk-forward and shadow benchmarks came back negative. The live
 contract stayed 50D. A gate that rejects nothing is decoration; this one has a
 public rejection on its record.
 
-Deep dive: [out-of-sample.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/out-of-sample.md)
-· [validation.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/validation.md)
-· [reproducibility.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/reproducibility.md).
+Deep dive: [out-of-sample.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/out-of-sample.md)
+· [validation.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/validation.md)
+· [reproducibility.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/reproducibility.md).

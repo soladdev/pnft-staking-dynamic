@@ -42,4 +42,4 @@ nexus config --validate path/to/config.yaml
 
 ## داکر
 
-`docker-compose.yml` + `.env.example` قرارداد متغیرهای محیطی کانتینر را تعریف می‌کنند (پیش‌فرض‌های امن، بدون اسرار). برای جزئیات [`docs/docker.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/docker.md) را ببینید.
+`docker-compose.yml` + `.env.example` قرارداد متغیرهای محیطی کانتینر را تعریف می‌کنند (پیش‌فرض‌های امن، بدون اسرار). برای جزئیات [`docs/docker.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/docker.md) را ببینید.

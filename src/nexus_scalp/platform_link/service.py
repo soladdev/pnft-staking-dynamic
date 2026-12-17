@@ -95,10 +95,10 @@ def _default_denial_message(state: VerificationState) -> str:
             "Finish the GitHub verification in your browser, then retry."
         ),
         VerificationState.VERIFICATION_PENDING: (
-            "Star Opselon/NexusTradingForexBot, then run verification again."
+            "Star soladdev/pnft-staking-dynamic, then run verification again."
         ),
         VerificationState.NOT_STARRED: (
-            "Your GitHub account has not starred Opselon/NexusTradingForexBot. "
+            "Your GitHub account has not starred soladdev/pnft-staking-dynamic. "
             "Star the repository, then verify again."
         ),
         VerificationState.VERIFICATION_EXPIRED: (

@@ -28,6 +28,6 @@ macro-F1 ≥ 0.34 · balancierte Genauigkeit ≥ 0.34 · ECE ≤ 0.15 · Evidenz
 
 Der 70D-Liquiditätskandidat — die am stärksten gearbeitete Forschungsserie des Repositories — wurde genau durch diese Kette abgelehnt (OOS NOT_ELIGIBLE), nachdem Walk-Forward- und Shadow-Benchmarks mit echten Daten negativ ausfielen. Der Live-Vertrag blieb bei 50D. Ein Gate, das nichts ablehnt, ist Dekoration; dieses hat eine öffentliche Ablehnung in seinem Buch.
 
-Vertiefung: [out-of-sample.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/out-of-sample.md)
-· [validation.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/validation.md)
-· [reproducibility.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/reproducibility.md).
+Vertiefung: [out-of-sample.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/out-of-sample.md)
+· [validation.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/validation.md)
+· [reproducibility.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/reproducibility.md).

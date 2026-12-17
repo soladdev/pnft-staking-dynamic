@@ -18,7 +18,7 @@ from nexus_scalp.pr_evidence.models import (
 from nexus_scalp.pr_evidence.renderer import render_report, sanitize
 from nexus_scalp.pr_evidence.reporter import Reporter
 
-_REPO = "Opselon/NexusTradingForexBot"
+_REPO = "soladdev/pnft-staking-dynamic"
 
 
 def _collection(failures: list[Failure], **kw: object) -> EvidenceCollection:

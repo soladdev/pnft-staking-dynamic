@@ -47,5 +47,5 @@ No se hace ninguna afirmación — ese es el punto. Juzga por la evidencia publi
 | Procedencia | cadena de identidad de un artefacto; `NOT_RECORDED` cuando se desconoce honestamente |
 | INV-NNN / BUG-NNN / CHG-NNNN | invariantes / registro forense de bugs / registro de cambios |
 
-Glosario completo: [glossary.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/reference/glossary.md)
-· FAQ: [faq.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/reference/faq.md).
+Glosario completo: [glossary.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/reference/glossary.md)
+· FAQ: [faq.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/reference/faq.md).

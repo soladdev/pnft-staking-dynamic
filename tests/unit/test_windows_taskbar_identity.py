@@ -233,7 +233,7 @@ def test_generator_produces_coherent_pe_metadata(tmp_path: Path) -> None:
     assert "FileDescription', 'NexusTraderBot'" in text
     assert "InternalName', 'NexusTraderBot'" in text
     assert "OriginalFilename', 'NexusScalpEngine.exe'" in text
-    assert "CompanyName', 'Opselon'" in text
+    assert "CompanyName', 'soladdev'" in text
     # The visible PE product name must be the NexusTraderBot label, never Python.
     assert "Python" not in text.replace("All rights reserved", "")
 
@@ -244,7 +244,7 @@ def test_generated_version_info_fields() -> None:
     assert fields.get("FileDescription") == "NexusTraderBot"
     assert fields.get("InternalName") == "NexusTraderBot"
     assert fields.get("OriginalFilename") == "NexusScalpEngine.exe"
-    assert fields.get("CompanyName") == "Opselon"
+    assert fields.get("CompanyName") == "soladdev"
 
 
 def test_pyinstaller_builds_pass_version_file() -> None:
@@ -326,9 +326,9 @@ def test_console_title_pinned_to_product_label() -> None:
 # Installer & shortcut relaunch surface (Inno Setup)
 # ---------------------------------------------------------------------------
 def test_installer_script_names_nexus_trader_bot() -> None:
-    """Inno Setup declares MyAppName/MyAppPublisher as NexusTraderBot/Opselon."""
+    """Inno Setup declares MyAppName/MyAppPublisher as NexusTraderBot/soladdev."""
     src = _source_text(REPO / "installer" / "NexusScalpEngine.iss")
     assert '#define MyAppName "NexusTraderBot"' in src
-    assert '#define MyAppPublisher "Opselon"' in src
+    assert '#define MyAppPublisher "soladdev"' in src
     assert 'Name: "{group}\\NexusTraderBot"' in src
     assert 'Name: "{autodesktop}\\NexusTraderBot"' in src

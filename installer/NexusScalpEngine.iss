@@ -31,7 +31,7 @@
 #endif
 
 #define MyAppName "NexusTraderBot"
-#define MyAppPublisher "Opselon"
+#define MyAppPublisher "soladdev"
 #define MyAppExeName "NexusScalpEngine.exe"
 #define MyAppVersion NSE_VERSION
 

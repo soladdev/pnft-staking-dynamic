@@ -36,4 +36,4 @@ source-revision: en:project/status@9.0.6
 - Release empaquetado solo para Windows x64.
 - El motor de noticias es opt-in (desactivado hasta añadir `news:` a la config).
 - El libro completo de bugs (causa raíz, evidencia, guardas de regresión) es
-  público: [`agents/bugs.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/bugs.md)
+  público: [`agents/bugs.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/bugs.md)

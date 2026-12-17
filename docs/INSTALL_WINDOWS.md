@@ -28,7 +28,7 @@ The bootstrap installer above provisions a **source** checkout. To install the
 no Python, no Git, no venv), use `installer/install-release.ps1`:
 
 ```powershell
-iex (irm https://raw.githubusercontent.com/Opselon/NexusTradingForexBot/main/installer/install-release.ps1)
+iex (irm https://raw.githubusercontent.com/soladdev/pnft-staking-dynamic/main/installer/install-release.ps1)
 ```
 
 Same posture, no admin, and a mandatory integrity chain: it resolves the

@@ -24,7 +24,7 @@ from nexus_scalp.pr_evidence.models import UNKNOWN, Status
 from nexus_scalp.pr_evidence.renderer import render_report
 
 _SHA = "b" * 40
-_REPO = "Opselon/NexusTradingForexBot"
+_REPO = "soladdev/pnft-staking-dynamic"
 _DETAILS = "https://github.com/Opselon/NexusTradingForexBot/actions/runs/5000001/job/6000001"
 _WORKFLOW_FILE = ".github/workflows/go-api.yml"
 

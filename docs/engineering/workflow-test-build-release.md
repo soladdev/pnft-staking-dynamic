@@ -8,7 +8,7 @@ lang: en
 
 This is the operational workflow every change follows from working tree to
 published release. It unifies rules that were previously scattered across
-[`agents/multi-agent-git-contract.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/multi-agent-git-contract.md),
+[`agents/multi-agent-git-contract.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/multi-agent-git-contract.md),
 [`docs/CI_ARCHITECTURE.md`](../CI_ARCHITECTURE.md),
 [`docs/RELEASE.md`](../RELEASE.md), and the DEC-0006/DEC-0008 decision
 records. Where this page and a decision record disagree, the decision record
@@ -17,7 +17,7 @@ records. Where this page and a decision record disagree, the decision record
 **Git mechanics** (branch creation from `origin/main`, local-main mirror
 synchronization via `--ff-only`, worktree ownership, destructive-git
 prohibitions, squash-merge equivalence classification) are governed by
-[`agents/git_governance.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/git_governance.md),
+[`agents/git_governance.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/git_governance.md),
 which is the canonical authority on those subjects and is machine-checked by
 `scripts/git/preflight.py` + `tests/unit/test_git_governance.py`.
 
@@ -120,7 +120,7 @@ Windows/macOS dev parity rules:
   -p no:cacheprovider > pytest_out.txt 2>&1`, then read the file (console
   output is unreliable on this host).
 - Linux/WSL2: the MT5-under-Wine test/paper platform is documented in
-  [`docs/RELEASE.md` §3](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/RELEASE.md)
+  [`docs/RELEASE.md` §3](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/RELEASE.md)
   and `docs/linux_wsl2_mt5_platform.md`; direct Python `MetaTrader5` IPC does
   not work under Wine — use `RemoteMT5GatewayAdapter`.
 - macOS: no MT5, no packaged runtime — CI parity only (path-separator,
@@ -312,5 +312,5 @@ gh run rerun <id> --failed
 Related: [Quality & Testing](quality.md) · [CI Architecture](ci.md) ·
 [Release Process](release-process.md) · [Security](security.md) ·
 full operational detail in
-[`docs/RELEASE.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/RELEASE.md)
+[`docs/RELEASE.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/RELEASE.md)
 and [`docs/CI_ARCHITECTURE.md`](../CI_ARCHITECTURE.md).

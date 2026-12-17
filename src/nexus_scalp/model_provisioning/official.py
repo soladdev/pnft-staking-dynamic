@@ -32,7 +32,7 @@ BUNDLE_MANIFEST_SCHEMA = "nexus_model_bundle_v1"
 OFFICIAL_BASE_URL_ENV = "NEXUS_OFFICIAL_MODEL_BASE_URL"
 #: Fixed discovery channel. A configured URL never implies a published model.
 DEFAULT_OFFICIAL_BASE_URL = (
-    "https://github.com/Opselon/NexusTradingForexBot/releases/download/official-model-stable"
+    "https://github.com/soladdev/pnft-staking-dynamic/releases/download/official-model-stable"
 )
 
 _REQUIRED_MANIFEST_FIELDS = (

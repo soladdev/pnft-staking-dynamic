@@ -25,7 +25,7 @@ Usage::
 
     from nexus_scalp.wave_gate import wave_status, DriftReport
 
-    board = wave_status(client, repo="Opselon/NexusTradingForexBot",
+    board = wave_status(client, repo="soladdev/pnft-staking-dynamic",
                         lanes=[{"name": "ci-summary", "pr": 592}])
     print(board.state)            # READY | IN_PROGRESS | BLOCKED | UNKNOWN
     for lane in board.lanes:

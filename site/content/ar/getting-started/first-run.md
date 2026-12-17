@@ -36,5 +36,5 @@ source-revision: en:getting-started/first-run@9.0.6
 ## اقرأ أيضًا
 
 - [حالة المشروع](/project/status/) — ما هو مُصادق وما هو تجريبي
-- [ثوابت وقت التشغيل](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/runtime_invariants.md) (INV-001…)
+- [ثوابت وقت التشغيل](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/runtime_invariants.md) (INV-001…)
 - [استكشاف الأخطاء](/guides/troubleshooting/)

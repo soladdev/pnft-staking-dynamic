@@ -29,6 +29,6 @@ source-revision: en:status@2026-09-02
 | سلسلة 70D · بوابة الأخبار · الزمني · MSLIE | 🟡 تجريبي / 🔵 بحثي |
 | تعدد الوسطاء | 📌 مخطط |
 
-المصفوفة الكاملة: [capabilities.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/project/capabilities.md)
-· القيود المعروفة: [status.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/project/status.md)
-· سجل الأخطاء الجنائي العام: [`agents/bugs.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/bugs.md).
+المصفوفة الكاملة: [capabilities.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/project/capabilities.md)
+· القيود المعروفة: [status.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/project/status.md)
+· سجل الأخطاء الجنائي العام: [`agents/bugs.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/bugs.md).

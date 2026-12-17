@@ -73,7 +73,7 @@ class UpdateDiscovery:
     source archive (spec section 3).
     """
 
-    DEFAULT_API = "https://api.github.com/repos/Opselon/NexusTradingForexBot/releases"
+    DEFAULT_API = "https://api.github.com/repos/soladdev/pnft-staking-dynamic/releases"
     USER_AGENT = "NexusScalpEngine-Update/9.x"
 
     #: Transient HTTP codes retried with exponential backoff (spec 16).

@@ -28,7 +28,7 @@ source-revision: en:research@2026-09-02
 
 كل تشغيل يسجل معرّف مجموعة البيانات، وبصمة المخطط، وکوميت Git، وقيم التطهير/الحجر الفعلية (انحدار BUG-183). يُكتب `NOT_RECORDED` عندما يكون المجهول حقيقةً — ولا يُستدرك لاحقًا أبدًا. الاختبارات الأمامية بالالتقاط المجمد تعيد التحقق من التجميد بعد التشغيل.
 
-للتعمق: [methodology.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/methodology.md)
-· [datasets.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/datasets.md)
-· [replay.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/replay.md)
-· [counterfactuals.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/counterfactuals.md).
+للتعمق: [methodology.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/methodology.md)
+· [datasets.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/datasets.md)
+· [replay.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/replay.md)
+· [counterfactuals.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/counterfactuals.md).

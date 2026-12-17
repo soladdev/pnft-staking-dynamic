@@ -42,7 +42,7 @@ Datos de mercado (MT5 / ZMQ / paper)
 - **INV-011** — la verdad del bróker gana al reconciliar posiciones.
 - Los paquetes de modelos pasan la **puerta de carga de 10 pasos** en cada conexión; el desajuste de dimensión/hash bloquea con código de diagnóstico, nunca en silencio.
 
-Profundizar: [overview.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/architecture/overview.md)
-· [data-flow.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/architecture/data-flow.md)
-· [model-pipeline.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/architecture/model-pipeline.md)
-· mapa interno autoritativo: [`agents/skill.md`](https://github.com/Opselon/NexusTradingForexBot/blob/main/agents/skill.md).
+Profundizar: [overview.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/architecture/overview.md)
+· [data-flow.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/architecture/data-flow.md)
+· [model-pipeline.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/architecture/model-pipeline.md)
+· mapa interno autoritativo: [`agents/skill.md`](https://github.com/soladdev/pnft-staking-dynamic/blob/main/agents/skill.md).

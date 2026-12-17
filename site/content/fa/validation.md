@@ -28,6 +28,6 @@ macro-F1 ≥ ۰٫۳۴ · دقت متوازن ≥ ۰٫۳۴ · ECE ≤ ۰٫۱۵ ·
 
 کاندیدای نقدینگی ۷۰D — پژوهش‌شده‌ترین سری این مخزن — توسط همین زنجیره رد شد (OOS NOT_ELIGIBLE) پس از آنکه Walk-Forward و بنچمارک سایه روی داده واقعی منفی بازگشت. قرارداد زنده روی ۵۰D ماند. گیتی که چیزی را رد نکند تزئین است؛ این یکی یک ردشدن عمومی در کارنامه دارد.
 
-عمق بیشتر: [out-of-sample.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/out-of-sample.md)
-· [validation.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/validation.md)
-· [reproducibility.md](https://github.com/Opselon/NexusTradingForexBot/blob/main/docs/research/reproducibility.md).
+عمق بیشتر: [out-of-sample.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/out-of-sample.md)
+· [validation.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/validation.md)
+· [reproducibility.md](https://github.com/soladdev/pnft-staking-dynamic/blob/main/docs/research/reproducibility.md).
